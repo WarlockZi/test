@@ -1,0 +1,16 @@
+{
+  "record": {
+    "hosts": [
+      "localhost",
+      "192.168.1.43",
+      "127.0.0.1",
+      "172.30.144.1",
+      "172.19.144.1"
+    ],
+    "hash": {
+      "key": "b0e389829cdce4136d16c7d832e7c9261f2ba714eeb6474e458e3a4542897b7e",
+      "cert": "a221727c870d09048475a716c2f3d6261aad0163009e29e09a99a365ab237cf5"
+    }
+  },
+  "configFilePath": "D:\\OSPanel\\domains\\vi-prod\\config\\certificates\\config.json"
+}

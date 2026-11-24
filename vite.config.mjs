@@ -26,6 +26,9 @@ export default defineConfig(async ({ command, mode }) => {
       cors: true,
       strictPort: false,
       port: env.VITE_PORT,
+      fs: {
+        deny: ["node_modules", ".git"],
+      },
     },
 
     optimizeDeps: {
@@ -84,7 +87,10 @@ export default defineConfig(async ({ command, mode }) => {
         },
       },
 
-      mkcert(),
+      mkcert({
+        savePath: "./config/certificates",
+        force: false, // Не перегенерировать каждый раз
+      }),
       liveReload([
         __dirname + "/public/**/*.php",
         __dirname + "/app/**/*.php",
