@@ -2,7 +2,8 @@ import { popup } from "../../common.js";
 
 export default async function handleShortlink(target) {
   if (!target) return;
-  const shortlink = target.dataset.shortlink;
+  const link = window.location.origin + "/short/";
+  const shortlink = link + target.dataset.shortlink;
 
   try {
     if (!navigator.clipboard) {

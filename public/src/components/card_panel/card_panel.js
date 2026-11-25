@@ -15,7 +15,7 @@ export default class CardPanel {
   }
 
   handleClick({ target }) {
-    if (target.dataset.shortlink) {
+    if (target.hasAttribute("data-shortlink")) {
       handleShortlink(target);
     } else if (target.dataset.like) {
       handleLike(target);

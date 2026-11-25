@@ -45,7 +45,12 @@ class Response
 
         $this->send();
     }
-
+    public function redirect(string $url, int $status = 302): self
+    {
+        $this->status              = $status;
+        $this->headers['Location'] = $url;
+        $this->send();
+    }
     #[NoReturn]
     public function popup(string $message = '', int $status = 200, array $headers = []): \Symfony\Component\HttpFoundation\Response
     {
@@ -102,12 +107,7 @@ class Response
     }
 
     #[NoReturn]
-    public function redirect(string $url, int $status = 302): self
-    {
-        $this->status              = $status;
-        $this->headers['Location'] = $url;
-        $this->send();
-    }
+
 
     #[NoReturn]
     public function withError(string $error): self

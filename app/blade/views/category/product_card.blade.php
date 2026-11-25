@@ -8,23 +8,34 @@
         : ''!!}
     <a
             href="/product/{!!$product['slug']!!}" class="product">
-        <h3 class="name">{!!$product['print_name']!!}</h3>
+
         <img src="{!!$product['main_image']!!}"
              alt="{!!$product['name']!!}"
              loading="lazy">
+
         <div class="footer">
 
             @if(isset($product['baseUnit']))
-                <p>Цена: {!!$product['instore']
+                <p class="price">{!!$product['instore']
                         ? "{$product['base_unit']['pivot']['price']} р."
                         : "<span class='danger'>от</span> {$product['base_unit']['pivot']['price']} р."!!}
                 </p>
             @endif
 
-            <p>Статус: {!!$product['instore']
+            <div class="product-info">
+                <div class="status">{!!$product['instore']
                     ? "<span class='success'>в наличии</span>"
-                    : "<span class='danger'>под заказ</span>"!!}</p>
-            <p>Артикул: {!!$product['art'] ?? ''!!}</p>
+                    : "<span class='danger'>под заказ</span>"!!}
+                </div>
+                <div class="art">{!!$product['art'] ?? ''!!}</div>
+            </div>
+                <h3 class="name">{!!$product['print_name']!!}</h3>
+
+
+{{--            <p>Статус: {!!$product['instore']--}}
+{{--                    ? "<span class='success'>в наличии</span>"--}}
+{{--                    : "<span class='danger'>под заказ</span>"!!}</p>--}}
+{{--            <p>Артикул: {!!$product['art'] ?? ''!!}</p>--}}
         </div>
     </a>
 

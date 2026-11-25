@@ -17,15 +17,15 @@ class ShortController extends AppController
 
         $slug = Product::withWhereHas('ownProperties',
             fn($query) => $query->where('short_link', 'like', $shortLink)
-        )->first();
+        )->first()->slug;
 
         if ($slug) {
-            header("Location:/product/{$slug}");
+            response()->redirect("/product/$slug");
         } else {   //if product not found, looking for category
             $path = Category::withWhereHas('ownProperties',
                 fn($query) => $query->where('short_link', 'like', $shortLink)
             )->first()->ownProperties->path;
-            header("Location:/catalog/{$path}");
+            response()->redirect("/catalog/$slug");
         }
 
     }

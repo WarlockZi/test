@@ -35,9 +35,7 @@
         @include('components.yaMetrica.ya_metrica')
     @endif
 
-
-    {{--    {!!(APP->get(Vite::class))->vite(['Auth/auth.js','Main/main.js'])!!}--}}
-    {!!(APP->get(Vite::class))->vite(['Main/main.js'])!!}
+    {!!(app(Vite::class))->vite(['Main/main.js'])!!}
 
 </head>
 

@@ -218,8 +218,6 @@
 }
 
 
-
-
 @mixin dnd {
   [dnd] {
     display: flex;
@@ -377,6 +375,7 @@
         font-size: 12px;
         //width: 27px;
       }
+
       .cost {
         display: flex;
         justify-content: end;
@@ -385,12 +384,14 @@
         width: 50px;
         flex: 1;
       }
+
       .currency {
         display: flex;
         justify-content: end;
         width: 10px;
         font-size: 11px;
       }
+
       .contains {
         font-size: .65em;
       }
@@ -597,8 +598,8 @@
       background-color: white;
       margin-bottom: 25px;
 
-      &.hover{
-        background-color: color.adjust(var.$color-main, $lightness:50%);
+      &.hover {
+        background-color: color.adjust(var.$color-main, $lightness: 50%);
       }
 
       .txt {
@@ -654,7 +655,7 @@
       }
 
       .name {
-        font-size: clamp(.7rem, 4vw, 1rem);
+        font-size: clamp(.7rem, 4vw, .85rem);
         font-weight: initial;
         word-wrap: break-word;
         line-height: inherit;
@@ -664,8 +665,34 @@
         color: var.$color-gray-max;
         font-size: 12px;
 
+        .product-info {
+          display: flex;
+          gap: 10px;
+          font-size: .55rem;
+
+          .status {
+            flex: 0 0 30%;
+            word-wrap: anywhere;
+          }
+
+          .art {
+            flex: 0 0 70%;
+            word-wrap: anywhere;
+            display: flex;
+            justify-content: end;
+            padding-right: 10px;
+            box-sizing: border-box;
+          }
+        }
+
         p {
-          margin-bottom: clamp(1px, 2vw, 5px);
+          margin-bottom: 0;
+        }
+
+        .price {
+          font-size: 18px;
+          font-weight: 700;
+          line-height: 24px;
         }
 
         .old-price {
@@ -767,10 +794,10 @@
   $color
 ) {
   @include colored_svg_button(
-                  $width,
-                  $height,
-                  $svg-width,
-                  $color
+          $width,
+          $height,
+          $svg-width,
+          $color
   );
 }
 
