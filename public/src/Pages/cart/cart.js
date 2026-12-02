@@ -4,13 +4,14 @@ import { ael, qa, qs } from "@src/constants.js";
 import shippableTable from "@components/shippable/shippableTable.js";
 import renderSums from "@src/Pages/cart/renderSums.js";
 import CartBadge from "@components/shippable/CartBadge.js";
+import YM from "@src/Modules/main/YM/YM.js";
 
 export default class Cart {
   constructor() {
     this.container = $(".user-content .cart .content").first();
     if (!this.container) return;
 
-    window.YM("url_cart");
+    YM("url_cart");
 
     this.total = this.container[qs](".total span");
     this.$cartCount = this.container[qs](".cart .count");

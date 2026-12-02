@@ -1,6 +1,5 @@
 import "../Pages/main/main.scss";
 import "./layout/index.js";
-// import { $ } from "@src/common.js";
 
 import We_use_cookie_notification from "@src/Modules/main/we_use_cookie_notification/we_use_cookie_notification.js";
 import { qs } from "@src/constants.js";

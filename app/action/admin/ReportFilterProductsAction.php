@@ -159,7 +159,7 @@ class ReportFilterProductsAction
             ->column(
                 ColumnBuilder::build('Картинка')
                     ->callback(function ($product) {
-                        $imgPath             = image($product->ownProperties->main_image);
+                        $imgPath             = $product->main_image;
                         return "<img src='{$imgPath}' loading='lazy'>";
                     }
                     )

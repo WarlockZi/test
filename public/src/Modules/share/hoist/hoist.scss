@@ -3,7 +3,7 @@
 
 
 .fixed {
-  --ratio:clamp(40px, 6vw, 65px);
+  --ratio: clamp(40px, 6vw, 65px);
 
   position: fixed;
   right: 20px;
@@ -11,7 +11,7 @@
   border-radius: 50%;
   border: 1px solid var.$color-main;
   color: var.$color-main;
-  background-color:  transparent;
+  background-color: transparent;
   cursor: pointer;
   align-items: center;
   justify-content: center;
@@ -23,11 +23,14 @@
   &.hoist {
     bottom: 20px;
 
-    & svg{
-      transform:scale(5);
+    & svg {
+      transform: scale(0.4);
+
+      path {
+        stroke-width: 3px;
+      }
     }
   }
-
 
 
   &.call-me {

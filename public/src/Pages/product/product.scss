@@ -255,7 +255,7 @@
 
       span {
         align-items: flex-start;
-        background: var.$color-white;
+        background: var(--color-white);
         display: inline;
         padding-right: 3px;
         position: relative;

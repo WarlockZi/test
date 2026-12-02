@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 18 18"
+     fill="none"
+>
+    <path d="M2 6L9 13L16 6"
+          stroke="#fff"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          transform="rotate(180 9 9)"
+    />
+</svg>

@@ -75,18 +75,18 @@ class CartController extends AppController
         }
     }
 
-    #[NoReturn]
-    public function actionUpdateOrCreateOrderItem(CartRequest $request, OrderitemRepository $repo): void
-    {
-        try {
-            $req      = $request->safe()->only(['count', 'unit_id', 'product_1s_id', 'vitex_guest_id']);
-            $strategy = AuthService::getUser() ? new AccountCartStrategy() : new GuestCartStrategy();
-            $repo->updateOrCreate($req, $strategy);
-            response()->json(['ok' => true, 'popup' => 'Заказ изменен']);
-        } catch (ValidationException $validator) {
-            $errors = $validator->errors();
-            response()->json(['console' => $errors, 'popup' => 'Ошибка обновления заказа']);
-        }
-    }
+//    #[NoReturn]
+//    public function actionUpdateOrCreateOrderItem(CartRequest $request, OrderitemRepository $repo): void
+//    {
+//        try {
+//            $req      = $request->safe()->only(['count', 'unit_id', 'product_1s_id', 'vitex_guest_id']);
+//            $strategy = AuthService::getUser() ? new AccountCartStrategy() : new GuestCartStrategy();
+//            $repo->updateOrCreate($req, $strategy);
+//            response()->json(['ok' => true, 'popup' => 'Заказ изменен']);
+//        } catch (ValidationException $validator) {
+//            $errors = $validator->errors();
+//            response()->json(['console' => $errors, 'popup' => 'Ошибка обновления заказа']);
+//        }
+//    }
 }
 

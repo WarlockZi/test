@@ -1,0 +1,31 @@
+@use '../../var';
+@use '../../mixin_media';
+
+@mixin location {
+
+  .location {
+    display: flex;
+    justify-content: center;
+    font-size: clamp(11px, 1.1vw, 13px);
+    position: relative;
+    align-items: center;
+    min-width: clamp(110px, 140px, 145px);
+    color: var.$color-gray-max;
+
+    @include mixin_media.m800 {
+      display: none;
+    }
+
+    svg {
+      width: 10px;
+      max-height: 10px;
+      //fill: var(--color-white);
+      //grid-area: location;
+      //display: flex;
+      //flex-direction: column;
+      min-height: 100%;
+      margin-inline: 5px 5px;
+      //stroke: var(--color-grey30);
+    }
+  }
+}

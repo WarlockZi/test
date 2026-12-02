@@ -81,7 +81,7 @@ class SelectBuilder
     public function get(): string
     {
         $data = get_object_vars($this);
-        return APP->get(View::class)
+        return app(View::class)
             ->render('admin.components.select.select',
                 compact('data')
             );

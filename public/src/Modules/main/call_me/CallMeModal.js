@@ -1,12 +1,8 @@
 import FieldBuilder from "@components/Modal/builders/FieldBuilder.js";
 
-import {
-  createElement,
-  getCsrf,
-  post,
-  sanitizeInput,
-} from "../../../common.js";
+import { createElement, getCsrf, post, sanitizeInput } from "@src/common.js";
 import { qs } from "@src/constants.js";
+import YM from "@src/Modules/main/YM/YM.js";
 
 export default class CallMeModal {
   constructor() {
@@ -39,12 +35,13 @@ export default class CallMeModal {
     const container = target.closest(".input-container");
     const { default: PhoneValidator } =
       await import("@components/validator/PhoneValidator.js");
-    const errors = new PhoneValidator({
-      value: target.value,
+    const validator = new PhoneValidator({
       required: true,
       min: 11,
       max: 19,
     });
+    const validated = validator.validate(target.value);
+    const errors = validated._errors;
     this.showErrors(container, errors);
     this.enableButton(container, errors);
   }
@@ -92,8 +89,8 @@ export default class CallMeModal {
     YM("click_on_callme");
     const res = await post("/callme", this.authDTO(e));
     const content = e.target.closest(".content");
-    if (res?.arr?.success) {
-      content.innerHTML = "<p>-Ждите звонка на указанный номер.</p>";
+    if (res?.success) {
+      content.innerHTML = "<p> - Ждите звонка на указанный номер.</p>";
     } else {
       content.innerHTML = res?.arr?.error ?? "Неизвестная ошибка";
     }

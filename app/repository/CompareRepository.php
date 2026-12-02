@@ -5,16 +5,14 @@ namespace app\repository;
 
 use app\model\Compare;
 use app\model\Product;
-use app\service\AuthService\AuthService;
 use app\service\Cart\CartService;
-use Illuminate\Database\Eloquent\Collection;
 use Throwable;
 
 class CompareRepository
 {
     public function addCompare(mixed $account_id, mixed $product_1s_id): void
     {
-        $like = Compare::updateOrCreate(
+        $compare = Compare::updateOrCreate(
             ['account_id' => $account_id,
                 'product_1s_id' => $product_1s_id,
             ], []

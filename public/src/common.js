@@ -752,12 +752,10 @@ function addTooltip(args) {
 
 export {
   passwordValidator,
-  // phoneValidator,
   emailValidator,
   sanitizeInput,
   createElement,
   time,
-  // scrollToTop,
   cookieRemove,
   setCookie,
   getCookie,

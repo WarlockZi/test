@@ -3,7 +3,7 @@
     $i = 0;
 @endphp
 
-@deb
+{{--@deb--}}
 @foreach ($account['cart_items'] as $prdouct_1s_id => $orderitems)
 
     @php

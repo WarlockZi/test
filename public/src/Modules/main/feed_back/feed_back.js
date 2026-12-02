@@ -59,7 +59,6 @@ export default class Feed_back {
             a: ["href", "title"],
           },
         });
-        // const nameErr = stripjs(target.value);
       } else if (target.id === "email") {
         this.emailError.innerText = emailValidator(target.value)[0] ?? "";
       } else if (target.id === "phone") {
@@ -72,7 +71,6 @@ export default class Feed_back {
             a: ["href", "title"],
           },
         });
-        // const messageErr = stripjs(target.value);
       }
     }
   }

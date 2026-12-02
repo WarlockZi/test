@@ -83,6 +83,6 @@
 
 <button id="fixed-call-me" class="fixed call-me"
         title="Заказать обратный звонок">@php echo Icon::phone(); @endphp</button>
-<button id="hoist" class="fixed hoist" title="Наверх">@php echo Icon::scrollUp1(); @endphp</button>
+<button id="hoist" class="fixed hoist" title="Наверх">@php echo Icon::arrowUp(); @endphp</button>
 </body>
 </html>

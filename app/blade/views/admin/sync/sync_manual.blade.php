@@ -4,18 +4,21 @@
     @php
         use app\view\components\Icon\Icon;
 
-        $showDnd = (!empty($loadFiles['offer']) && !empty($loadFiles['import']))?'slide-out':'';
+        $import_exists = !is_null($loadFiles['import']);
+        $offer_exists = !is_null($loadFiles['offer']);
 
-        $showImport = !empty($loadFiles['import'])?'slide-in':'';
-        $showOffer = !empty($loadFiles['offer'])?'slide-in':'';
-        $showNoFiles = (!empty($loadFiles['import']) || !empty($loadFiles['offer']))?'slide-out':'';
+        $showDnd = (!$import_exists || !$offer_exists)?'slide-out':'';
 
-        $buttonDisabled = empty($loadFiles['import'])||empty($loadFiles['offer'])?'disabled':'';
+        $showImport = !$import_exists?'slide-in':'';
+        $showOffer = !$offer_exists?'slide-in':'';
+        $showNoFiles = (!$import_exists && !$offer_exists)?'slide-out':'';
+
+        $buttonDisabled = !$import_exists||$offer_exists?'disabled':'';
 
     @endphp
 
-{{--            @deb--}}
-    <div class="sync-manual" data-jsmodule="syncmanual">
+{{--    @deb--}}
+    <div class="sync-manual" data-jsmodule="syncmanual" data-import="{!!$import_exists!!}" data-offer="{!!$offer_exists!!}">
 
 
         <div class="files-list">

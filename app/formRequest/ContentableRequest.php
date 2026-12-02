@@ -2,11 +2,10 @@
 
 namespace app\formRequest;
 
-use app\formRequest\baseFormRequests\FormRequest1;
+use app\formRequest\baseFormRequests\FormRequest2;
 use app\service\AuthService\AuthService;
-use Predis\Command\Redis\AUTH;
 
-class ContentableRequest extends FormRequest1
+class ContentableRequest extends FormRequest2
 {
 
     public function rules(): array

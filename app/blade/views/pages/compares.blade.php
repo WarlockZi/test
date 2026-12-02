@@ -7,7 +7,7 @@
         <div class='product-wrap' data-compare>
             @foreach($compares as $product)
                 @php
-                    $txt = $product['own_properties']['txt'];
+                    $txt = $product['ownProperties']['txt'];
                 @endphp
                 @include('category.product_card', compact('product'))
             @endforeach

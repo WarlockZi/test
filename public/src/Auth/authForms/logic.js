@@ -2,13 +2,14 @@ import { emailValidator, passwordValidator, post } from "@src/common.js";
 
 import { sanitizeInput } from "@src/common.js";
 import { qs } from "@src/constants.js";
+import YM from "@src/Modules/main/YM/YM.js";
 
 export async function handleYandexClick() {
   window.location.href = "/auth/yandex";
 }
 
 export async function login(e) {
-  window.YM("click_on_login");
+  YM("click_on_login");
   const dto = authDTO(e),
     content = e.target.closest(".content"),
     res = await post("/auth/login", dto);
@@ -63,7 +64,7 @@ export function switchBoxes({ target }) {
 }
 
 export async function registerAction(e) {
-  window.YM("click_on_register");
+  YM("click_on_register");
   const res = await post("/auth/register", this.authDTO(e));
   const content = e.target.closest(".content");
   if (res?.success) {

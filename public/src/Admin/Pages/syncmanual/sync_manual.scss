@@ -34,8 +34,8 @@
         justify-content: center;
         min-height: 100px;
         min-width: 100px;
-        width: 130px;
-        height: 130px;
+        width: 280px;
+        height: 140px;
         margin: 5px;
         border-radius: 3%;
         background-color: var.$color-gray1;
@@ -111,6 +111,10 @@
 
     &.disabled {
       background-color: gray;
+      cursor: initial;
+      &:hover{
+        color: var.$color-white;
+      }
     }
 
   }

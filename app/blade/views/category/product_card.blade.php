@@ -40,7 +40,7 @@
     </a>
 
     @php
-        $showToCartButton = true;
+        $showToCartButton = false;
         $plus_minus_buttons = true;
         $orderitems = $cart[$product['1s_id']]['cart_items']??[];
     @endphp

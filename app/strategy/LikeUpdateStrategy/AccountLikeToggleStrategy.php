@@ -21,7 +21,6 @@ class AccountLikeToggleStrategy implements ILikeToggleStrategy
         $products = Product::query()
             ->whereHas('like')
             ->get();
-//        $products        = $products->toArray();
         return $products;
     }
 
@@ -29,9 +28,9 @@ class AccountLikeToggleStrategy implements ILikeToggleStrategy
     {
         $account_id = AuthService::accountId();
         $product    = Product::where('1s_id', $req['product_1s_id'])
-            ->with('like', function ($q) use ($account_id) {
+            ->with(['like', function ($q) use ($account_id) {
                 return $q->where('account_id', $account_id);
-            })
+            }])
             ->first();
         if ($product->like) {
             $product->like->delete();

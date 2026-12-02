@@ -21,10 +21,13 @@ class SearchRepository
         $isAdmin = AuthService::getUser()?->isAdmin();
 
         $query = $isAdmin
-            ? Product::withTrashed()->select('id','1s_id', 'name', 'slug', 'art',  'instore', 'deleted_at')->take(40)
-            : Product::select('name', 'slug', 'art', 'id', 'instore', '1s_id')->take(20);
-//        Clear_cache::enabled(true);
-        $products = Cache::remember("search:{$queryString}:{$isAdmin}", fn () =>$this->new($query, $queryString), 60);
+            ? Product::withTrashed()
+                ->select('id','1s_id', 'name', 'slug', 'art',  'instore', 'deleted_at')
+                ->take(40)
+            : Product::select('name', 'slug', 'art', 'id', 'instore', '1s_id')
+                ->take(20);
+        $products = Cache::remember("search:{$queryString}:{$isAdmin}",
+            fn () =>$this->new($query, $queryString), 60);
 
         return $products;
     }
@@ -38,7 +41,6 @@ class SearchRepository
                 ->orWhere('slug', 'LIKE', $like)
                 ->orWhere('1s_id', 'LIKE', $like);
         })
-//            ->with('ownProperties')
             ->get();
 
         return $products
@@ -48,7 +50,7 @@ class SearchRepository
                 'name' => $product->name,
                 'art' => $product->art,
                 'slug' => $product->slug,
-                'mainImage' => image($product?->ownProperties?->main_image),
+                'mainImage' => $product->main_image,
             ])
             ->values()
             ->toArray();

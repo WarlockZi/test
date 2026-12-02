@@ -2,9 +2,9 @@
 
 namespace app\formRequest;
 
-use app\formRequest\baseFormRequests\FormRequest1;
+use app\formRequest\baseFormRequests\FormRequest2;
 
-class SyncManualDownloadArchiviRequest extends FormRequest1
+class SyncManualDownloadArchiviRequest extends FormRequest2
 {
     public function rules(): array
     {

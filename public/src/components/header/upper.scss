@@ -1,0 +1,20 @@
+@use "phone.scss";
+@use '../../var';
+@use 'location.scss';
+
+@mixin upper {
+  $width: var.$max-width-page;
+
+  .upper {
+    display: flex;
+    justify-content: space-between;
+    width: clamp(100px, 100%, $width);
+    padding: 8px 24px 0 24px;
+    max-width: 1310px;
+    box-sizing: border-box;
+
+    @include location.location;
+    @include phone.phone;
+
+  }
+}

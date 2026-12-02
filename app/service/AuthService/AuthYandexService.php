@@ -13,9 +13,9 @@ class AuthYandexService
 
     public function exchangeCode(): array
     {
-        [$clientId, $clientSecret, $redirectUri] = $this->getYandexOptions();
+        [$clientId, $clientSecret, $redirectUri, $scope] = $this->getYandexOptions();
 
-        $client        = new YandexIdClient($clientId, $clientSecret, $redirectUri);
+        $client        = new YandexIdClient($clientId, $clientSecret, $redirectUri, $scope);
         $tokenResponse = $client->exchangeCode($_GET['code']);
 
         return $client->getUserInfo($tokenResponse->accessToken)->raw;
@@ -45,7 +45,7 @@ class AuthYandexService
                 clientId: $clientId,
                 clientSecret: $clientSecret,
                 redirectUri: $redirectUri,
-                scope: 'login:email login:info',
+                scope: 'login:email login:middle',
                 forceConfirm: false,
                 authBase: 'https://oauth.yandex.ru',
                 userInfoEndpoint: 'https://login.yandex.ru/info',
@@ -65,7 +65,8 @@ class AuthYandexService
         $clientId     = DEV ? env('YANDEX_CLIENTID_DEV') : env('YANDEX_CLIENTID_PROD');
         $clientSecret = DEV ? env('YANDEX_CLIENTID_DEV') : env('YANDEX_CLIENT_SECRET_PROD');
         $uri          = DEV ? env('YANDEX_REDIRECT_URI_DEV') : env('YANDEX_REDIRECT_URI_PROD');
-        return [$clientId, $clientSecret,$uri];
+        $scope        = 'login:email login:middle';
+        return [$clientId, $clientSecret, $uri, $scope];
     }
 
 }

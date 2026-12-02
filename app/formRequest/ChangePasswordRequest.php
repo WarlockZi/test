@@ -7,11 +7,6 @@ use app\service\AuthService\AuthService;
 
 class ChangePasswordRequest extends FormRequest2
 {
-    public function __construct()
-    {
-        parent::__construct();
-    }
-
     public function rules(): array
     {
         return [

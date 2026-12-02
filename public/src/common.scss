@@ -54,19 +54,19 @@ select {
 }
 
 .button.button-outlined.button-success {
-  @include mixin_media.colored_button(3px, var.$color-success, var.$color-white)
+  @include mixin_media.colored_button(3px, var.$color-success, var(--color-white))
 }
 
 .button.button-outlined {
-  @include mixin_media.colored_button(3px, var.$color-main, var.$color-white, var.$color-main)
+  @include mixin_media.colored_button(3px, var.$color-main, var(--color-white), var.$color-main)
 }
 
 .button.button-filled.button-success {
-  @include mixin_media.colored_button(3px, var.$color-white, var.$color-success)
+  @include mixin_media.colored_button(3px, var(--color-white), var.$color-success)
 }
 
 .button.button-filled {
-  @include mixin_media.colored_button(3px, var.$color-white, var.$color-main)
+  @include mixin_media.colored_button(3px, var(--color-white), var.$color-main)
 }
 
 

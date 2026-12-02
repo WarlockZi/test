@@ -5,18 +5,13 @@ namespace app\controller;
 
 use app\action\MainAction;
 use app\model\CategoryProperty;
-use app\repository\CategoryRepository;
 use app\repository\HeroCategroyRepository;
 use app\repository\PromotionRepository;
 use app\service\Promotion\PromotionService;
-use app\service\Router\IRequest;
-use Illuminate\Support\Facades\Cookie;
-use Illuminate\Support\Str;
 use JetBrains\PhpStorm\NoReturn;
 
 class MainController extends AppController
 {
-
     public function __construct(
         private readonly MainAction $actions,
         private readonly string     $titleTail = " купить в интернет-магазине VITEX в Вологде. Большой ассортимент медицинской одежды, оборудования и расходников по выгодной цене. Звоните и заказывайте прямо сейчас онлайн на сайте",
@@ -24,8 +19,6 @@ class MainController extends AppController
     {
         parent::__construct();
     }
-
-//
 
     #[NoReturn]
     public function actionIndex(): void
@@ -36,7 +29,7 @@ class MainController extends AppController
             'нитриловые перчатки, бахилы, маски, расходные материалы, доставка, производство, по России'
         );
         $heroCategories = HeroCategroyRepository::hero();
-        $h = $heroCategories->toArray();
+//        $h = $heroCategories->toArray();
         view('main.index', compact('meta', 'heroCategories'));
     }
 

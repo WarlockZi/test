@@ -24,12 +24,11 @@ export default class SyncManualState {
   }
 
   setState(updater) {
-    const newState =
+
+    this.state =
       typeof updater === "function"
         ? updater(this.state)
         : { ...this.state, ...updater };
-
-    this.state = newState;
     this.notifyListeners();
   }
 

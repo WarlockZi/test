@@ -2,7 +2,6 @@
 
 namespace app\formRequest;
 
-use app\formRequest\baseFormRequests\FormRequest1;
 use app\formRequest\baseFormRequests\FormRequest2;
 
 class SyncManualDownloadFileRequest extends FormRequest2

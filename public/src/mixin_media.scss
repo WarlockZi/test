@@ -41,131 +41,6 @@
   }
 }
 
-@mixin search-panel {
-  .search-panel {
-    display: flex;
-    justify-content: center;
-    align-items: start;
-    flex-direction: column;
-    padding: 10px 10px 0;
-    width: clamp(200px, 50%, 500px);
-    background: #f5f5f5;
-    position: absolute;
-    top: 100%;
-    right: -200vw;
-    transition: transform 300ms ease-out;
-    z-index: -1;
-    box-shadow: 0 11px 20px 0 #ccc;
-
-    &.show {
-      transform: translateX(-200vw);
-      z-index: 1;
-    }
-
-    .input-group {
-      display: flex;
-      width: 100%;
-
-      .close {
-        padding: 5px;
-        background-color: white;
-        border: none;
-        cursor: pointer;
-
-        &:hover {
-          background-color: var.$color-white-hover;
-        }
-
-        svg {
-          pointer-events: none;
-        }
-      }
-
-      .text {
-        border: transparent;
-        width: 90%;
-        height: 29px;
-        padding: 0 0 0 10px;
-      }
-    }
-
-
-    .result {
-      position: absolute;
-      display: none;
-      overflow: scroll;
-      overflow-x: hidden;
-      max-height: 80vh;
-      max-width: 100%;
-      top: 100%;
-      left: 0;
-      background-color: #ffffff;
-      box-shadow: 0 15px 20px 0 #ccc;
-      border-bottom-left-radius: 10px;
-      border-bottom-right-radius: 10px;
-      font-size: .7rem;
-
-      &::-webkit-scrollbar-thumb {
-        background-color: #337ab72e;
-        border: 4px solid #ffffff;
-        border-radius: 8px;
-        background-clip: padding-box;
-      }
-
-      &::-webkit-scrollbar {
-        width: 16px;
-      }
-
-      li {
-
-        a {
-          display: flex;
-          align-items: center;
-          background: white;
-          color: #000;
-
-          &.deleted {
-            background-color: rgba(255, 97, 120, 0.6);
-          }
-
-          &:hover {
-            background-color: #f7f7f7;
-          }
-
-          .index {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 5px;
-          }
-
-          .art {
-            display: flex;
-            padding: 3px;
-            align-items: center;
-            justify-content: center;
-            word-break: break-all;
-            flex-basis: 50px;
-          }
-
-          .name {
-            display: flex;
-            padding: 13px;
-            flex: 1 0;
-          }
-
-          img {
-            width: 50px;
-            height: 50px;
-            padding: 0 5px;
-            object-fit: contain;
-          }
-        }
-      }
-    }
-  }
-
-}
 
 @mixin dnd-container {
   align-items: center;
@@ -216,7 +91,6 @@
     }
   }
 }
-
 
 @mixin dnd {
   [dnd] {
@@ -292,12 +166,12 @@
       }
 
       &.plus {
-        background-image: url(#{var.$svg_path}arrowUp.svg);
-        transform: rotate(180deg);
+        background-image: url(#{var.$svg_path}arrowUpShippable.svg);
       }
 
       &.minus {
-        background-image: url(#{var.$svg_path}arrowUp.svg);
+        background-image: url(#{var.$svg_path}arrowUpShippable.svg);
+        transform: rotate(180deg);
       }
     }
 
@@ -311,6 +185,7 @@
     display: flex;
     flex-direction: column;
     gap: 2px;
+    margin-bottom: 16px;
 
     .button {
       display: flex;
@@ -341,6 +216,7 @@
     .to-cart-button {
       background-color: var.$color-main;
       margin-bottom: 10px;
+      margin-inline: 30px;
       justify-content: center;
       font-size: clamp(9px, 7vw, 1em);
 
@@ -586,9 +462,9 @@
     position: relative;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(170px, 100%), 1fr));
-    gap: 20px;
+    gap: 16px;
     margin-bottom: 50px;
-    //justify-content: flex-start;
+    border-radius: 20px;
 
     .column {
       position: relative;
@@ -597,9 +473,12 @@
       grid-template-rows: subgrid;
       background-color: white;
       margin-bottom: 25px;
+      border: 1px solid #e5e7e8;
+      border-radius: 20px;
 
-      &.hover {
-        background-color: color.adjust(var.$color-main, $lightness: 50%);
+      &:hover {
+        box-shadow: 0 2px 8px 0 #eeeff1;
+        border-color: #00000000;
       }
 
       .txt {
@@ -621,10 +500,9 @@
     a.product {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: start;
       flex: 1;
-      padding: 10px;
-      border: 1px solid var.$color-gray2;
+      padding: 10px 10px 0;
       color: var.$color-gray10;
       margin-bottom: 0;
       line-height: clamp(12px, 4vw, 20px);
@@ -632,9 +510,10 @@
 
       img {
         width: 100%;
-        min-height: 40px;
-        max-height: 240px;
+        //min-height: 40px;
+        height: 240px;
         object-fit: contain;
+        margin-bottom: 16px;
       }
 
       &[data-instore="0"] {
@@ -651,7 +530,7 @@
       }
 
       &:hover {
-        border: 1px solid var.$color-main;
+        //border: 1px solid var.$color-main;
       }
 
       .name {
@@ -662,13 +541,14 @@
       }
 
       .footer {
-        color: var.$color-gray-max;
+        color: var(--color-grey30);
         font-size: 12px;
 
         .product-info {
           display: flex;
           gap: 10px;
           font-size: .55rem;
+          margin-bottom: 16px;
 
           .status {
             flex: 0 0 30%;
@@ -703,7 +583,6 @@
     }
   }
 }
-
 
 @mixin input-clear {
   input::-webkit-outer-spin-button,
@@ -767,18 +646,18 @@
   width: $width;
   height: $height;
   background-color: $color;
-  color: var.$color-white;
+  color: var(--color-white);
   user-select: none;
 
   svg {
-    fill: var.$color-white;
+    fill: var(--color-white);
     width: $svg-width;
     pointer-events: none;
     transition: fill 500ms;
   }
 
   &:hover {
-    background-color: var.$color-white;
+    background-color: var(--color-white);
     color: $color;
 
     svg {
@@ -995,23 +874,22 @@
 
 @mixin colored_button(
   $border-radius:0px,
-  $color:var.$color-white,
+  $color:var(--color-white),
   $background:var.$color-main,
 $border-color:var.$color-main
 ) {
+  border-radius: $border-radius;
+  color: $color;
+  background: $background;
   display: flex;
   padding: 3px;
   justify-content: center;
   align-items: center;
-  background: $background;
-  border-radius: $border-radius;
-  color: $color;
   cursor: pointer;
   box-sizing: border-box;
   border: 1px solid $border-color;
   transition: background 300ms, color 300ms;
   user-select: none;
-
 
   &:hover {
     color: $background;

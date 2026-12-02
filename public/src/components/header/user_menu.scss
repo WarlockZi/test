@@ -81,16 +81,21 @@
   position: relative;
   display: flex;
   align-items: center;
+  background-color: #f2f2f2;
   cursor: pointer;
-  color: #2b303a;
+  color: var.$color-gray9;
   flex: 0 1 auto;
-  border: 1px solid grey;
-  border-radius: 0;
+  border: 1px solid #b6b6b6;
+  border-radius: 12px;
   z-index: 2;
   max-height: 36px;
   padding: clamp(3px, 2vw, 7px) clamp(3px, 2vw, 15px);
   font-size: clamp(10px, 10vw, 17px);
   margin: 5px 2px 5px 0;
+  &:hover{
+    background-color: #c5d4ee;
+  }
+
 
   svg {
     height: clamp(8px, 4vw, 17px);
@@ -107,11 +112,10 @@
     display: none;
     flex-flow: column;
     background-color: #ffffff;
-    //padding: 10px;
     top: 103%;
     right: -1px;
     height: max-content;
-    box-shadow: 0px 11px 16px 0px rgb(51 122 183 / 22%);
+    box-shadow: 0 11px 16px 0 rgb(51 122 183 / 22%);
     z-index: 1;
 
     li {

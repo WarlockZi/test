@@ -10,27 +10,32 @@ use app\strategy\CompareToggleStrategy\ICompareToggleStrategy;
 
 class CompareService
 {
-    private CompareRepository $compareRepository;
+    private string $session_key = 'compares';
+    private CompareRepository $repo;
     private ICompareToggleStrategy $strategy;
     public function __construct()
     {
-        $this->compareRepository = new CompareRepository();
+        $this->repo     = new CompareRepository();
         $this->strategy = $this->resolveStrategy();
+    }
+    public function index()
+    {
+        return $this->strategy->index();
     }
     public function toggle($req): bool
     {
         return $this->strategy->toggleCompare($req);
     }
-    public function mergeCompares()
+    public function mergeCompares($account_id)
     {
-        $account_id = AuthService::accountId();
-        $likes = $_SESSION['compare'] ?? [];
-        if (!$likes) return;
+        $compares = $_SESSION[$this->session_key] ?? [];
+        if (!$compares) return;
 
-        foreach ($likes as $product_id) {
-            $this->compareRepository->addCompare($account_id, $product_id);
+        foreach ($compares as $product_id) {
+            $this->repo->addCompare($account_id, $product_id);
         }
-        session()->forget('likes');
+        session()->forget($this->session_key);
+
     }
     private function resolveStrategy()
     {

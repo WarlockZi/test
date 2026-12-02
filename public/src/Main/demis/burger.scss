@@ -1,10 +1,11 @@
 
 .burger .utils .mob-burger{
   display: block;
+  color: inherit;
 }
 
 .burger .utils .mob-burger .nav-level-1>li:first-child{
-  //display: none;
+
 }
 
 .burger .utils .mob-burger .nav-drill {

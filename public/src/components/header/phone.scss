@@ -3,128 +3,134 @@
 
 /***** Всплывающие телефоны */
 @mixin phone {
-  display: grid;
-  grid-template-areas: "phone arrow" "email arrow";
-  position: relative;
-  line-height: 21px;
-  white-space: nowrap;
-  font-size: clamp(11px, 1.2vw, 16px);
-
-  .number {
-    grid-area: phone;
-  }
-  .email {
-    grid-area: email;
-  }
-  .arrow {
-    grid-area: arrow;
-    width: 10px;
-    display: grid;
-    align-content: center;
-    align-items: center;
-    margin-left: 10px;
-
-    &:after {
-      content: '';
-      grid-area: phone;
-      border: 5px solid transparent;
-      border-top-color: var.$color-main;
-
-      @include mixin_media.m500 {
-        position: absolute;
-      }
-    }
-  }
-
-
-  @include mixin_media.m400 {
-    display: none;
-  }
-
-  @include mixin_media.m500 {
-    font-weight: bold;
-    padding-inline: 0;
-  }
-
-  &:hover .wrap .inner {
-    padding: 25px 30px;
-    height: auto;
-    overflow: visible;
-    @include mixin_media.m500 {
-      font-size: .8rem;
-      right: -80px;
-      padding: 10px;
-    }
-  }
-
-  .email {
-    @include mixin_media.h4;
-    margin: 0;
-    font-size: clamp(11px, 1.2vw, 16px)
-
-  }
-
-  & > a {
+  .phone {
+    display: flex;
     position: relative;
-    color: #4e4e4e;
+    line-height: 21px;
+    white-space: nowrap;
+    font-size: clamp(11px, 1.2vw, 16px);
 
-
-  }
-
-  .wrap {
-    position: absolute;
-    left: -15%;
-    bottom: -10px;
-    padding-top: 0;
-    height: 0;
-    z-index: 6;
-    @include mixin_media.m600 {
-      right: 0;
-      left: initial;
+    .number {
+      margin-right: 10px;
+      grid-area: phone;
     }
 
-    .inner {
-      width: 200px;
-      background: #fff;
-      box-shadow: 0 6px 12px hsl(168, 10%, 60%);
-      font-family: inherit;
-      font-size: .9rem;
-      color: #181617;
-      padding: 0 30px;
-      height: 0;
-      overflow: hidden;
-      border-radius: 2px;
-      position: relative;
-      transition: all 0.3s;
+    .email {
+      grid-area: email;
+    }
 
+    .arrow {
+      margin-right: 10px;
+      grid-area: arrow;
+      width: 10px;
+      display: grid;
+      align-content: center;
+      align-items: center;
+      margin-left: 10px;
 
-      &:before {
+      &:after {
         content: '';
-        border-bottom: 10px solid #fff;
-        border-left: 11px solid transparent;
-        border-right: 11px solid transparent;
-        position: absolute;
-        left: 192px;
-        top: -9px;
+        grid-area: phone;
+        border: 5px solid transparent;
+        border-top-color: var.$color-gray9;
+
+        @include mixin_media.m500 {
+          position: absolute;
+        }
+      }
+    }
+
+
+    @include mixin_media.m400 {
+      display: none;
+    }
+
+    @include mixin_media.m500 {
+      font-weight: bold;
+      padding-inline: 0;
+    }
+
+    &:hover .wrap .inner {
+      padding: 25px 30px;
+      height: auto;
+      overflow: visible;
+      @include mixin_media.m500 {
+        font-size: .8rem;
+        right: -80px;
+        padding: 10px;
+      }
+    }
+
+    .email {
+      @include mixin_media.h4;
+      font-weight: initial;
+      margin: 0;
+      font-size: clamp(11px, 1.2vw, 16px)
+
+    }
+
+    & > a {
+      position: relative;
+      color: #4e4e4e;
+
+
+    }
+
+    .wrap {
+      position: absolute;
+      left: -15%;
+      bottom: -10px;
+      padding-top: 0;
+      height: 0;
+      z-index: 6;
+      @include mixin_media.m600 {
+        right: 0;
+        left: initial;
       }
 
-      .head {
-        border-bottom: 1px solid #ebebeb;
-        padding-bottom: 15px;
-        margin-bottom: 16px;
-        white-space: initial;
-      }
+      .inner {
+        width: 200px;
+        background: #fff;
+        box-shadow: 0 6px 12px hsl(168, 10%, 60%);
+        font-family: inherit;
+        font-size: .9rem;
+        color: #181617;
+        padding: 0 30px;
+        height: 0;
+        overflow: hidden;
+        border-radius: 2px;
+        position: relative;
+        transition: all 0.3s;
 
-      .p {
-        margin: 0 0 11px;
-      }
 
-      .phones {
-        margin: 0;
+        &:before {
+          content: '';
+          border-bottom: 10px solid #fff;
+          border-left: 11px solid transparent;
+          border-right: 11px solid transparent;
+          position: absolute;
+          left: 192px;
+          top: -9px;
+        }
 
-        a {
-          color: #343133;
-          line-height: 1.7;
+        .head {
+          border-bottom: 1px solid #ebebeb;
+          padding-bottom: 15px;
+          margin-bottom: 16px;
+          white-space: initial;
+        }
+
+        .p {
+          margin: 0 0 11px;
+        }
+
+        .phones {
+          margin: 0;
+
+          a {
+            color: #343133;
+            line-height: 1.7;
+          }
         }
       }
     }

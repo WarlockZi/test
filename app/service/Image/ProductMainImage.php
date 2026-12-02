@@ -1,81 +1,91 @@
 <?php
 
-
 namespace app\service\Image;
-
 
 use app\model\Product;
 use app\service\Fs\FS;
 use Exception;
 use Intervention\Image\Drivers\Gd\Driver;
 use Intervention\Image\ImageManager;
-use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 class ProductMainImage extends BaseImage
 {
-    protected $image ;
     private ImageManager $optimizer;
     protected int $quality = 70;
     protected int $maxWidth = 550;
-    protected int $maxHeight = 550;
-    public string $destinationPath = '';
-    protected string $absDestinationPath;
     protected string $productImageDir = 'product';
-    protected string $thumbDir = 'thumbs';
-    protected string $fileNameFromArt = '';
-    protected string $nameFromArt = '';
+    private string $fileNameFromArt;
+    private string $nameFromArt;
+    private string $absDestinationPath;
+    public string $destinationPath = '';
 
-    public function __construct(
-        protected array $product, //иначе не видит контейнер при загрузке через DI in ProductActions
-        protected       $file,
-    )
+    private const INVALID_CHARS = ['/', '//', '\\', '\\\\', '.', '{', '}', '$'];
+    private const PNG_MAX_COMPRESSION = 9;
+    protected array $product;
+    protected $file;
+
+    public function __construct()
     {
         parent::__construct();
 
         $this->optimizer       = new ImageManager(new Driver());
-//        $this->file = new UploadedFile($file['tmp_name'], $file['name'], $file['type']);
-        $this->nameFromArt     = $this->getNameFromArt();
-        $this->fileNameFromArt = $this->getFileName();
+        $this->nameFromArt     = $this->sanitizeArt($this->product['art'] ?? '');
+        $this->fileNameFromArt = $this->buildFileName();
     }
 
-    /**
-     * @throws Exception
-     */
-    public function save(): self
+
+    public function save(array $product, $file): self
+    {
+        $this->product = $product;
+        $this->file = $file;
+        $this->preparePaths();
+        $this->deletePreviousFile();
+
+        $image = $this->processImage();
+        $this->saveImage($image);
+
+        return $this;
+    }
+
+
+    private function preparePaths(): void
+    {
+        $this->absDestinationPath = $this->getAbsoluteDestinationPath();
+        $this->destinationPath    = $this->getRelativeDestinationPath();
+    }
+
+
+    private function processImage(): \Intervention\Image\Image
     {
         $from = $this->file->getRealPath();
 
-        $this->absDestinationPath = $this->getAbsoluteDestinationPath();
-        $this->destinationPath    = $this->getRelativeDestinationPath();
-
-        $this->deletePreviousFile();
-
-        $extension = strtolower($this->file->getClientOriginalExtension());
-        $image     = $this->optimizer->read($from);
-        $image     = $image->scaleDown(width: $this->maxWidth);
-
-        switch ($extension) {
-            case 'jpg':
-            case 'jpeg':
-                $image->toJpeg($this->quality)->save($this->absDestinationPath);
-                break;
-            case 'png':
-                $compression = (int)round(9 - ($this->quality / 100 * 9));
-                $image->save(
-                    $this->absDestinationPath, [
-                        'interlaced' => true,
-                        'quality' => $compression,
-                    ]
-                );
-                break;
-
-            case 'webp':
-                $image
-                    ->toWebp(quality: $this->quality)
-                    ->save($this->absDestinationPath);
-                break;
+        if (!$from || !is_readable($from)) {
+            throw new Exception("Файл изображения недоступен для чтения.");
         }
-        return $this;
+
+        $image = $this->optimizer->read($from);
+        return $image->scaleDown(width: $this->maxWidth);
+    }
+
+    private function saveImage(\Intervention\Image\Image $image): void
+    {
+        $extension = strtolower($this->file->getClientOriginalExtension());
+
+        match ($extension) {
+            'jpg', 'jpeg' => $image->toJpeg($this->quality)->save($this->absDestinationPath),
+            'png' => $this->savePng($image),
+            'webp' => $image->toWebp(quality: $this->quality)->save($this->absDestinationPath),
+        };
+    }
+
+    private function savePng(\Intervention\Image\Image $image): void
+    {
+        $compression = (int)round(self::PNG_MAX_COMPRESSION - ($this->quality / 100 * self::PNG_MAX_COMPRESSION));
+
+        $image->save($this->absDestinationPath, [
+            'interlaced' => true,
+            'quality' => max(0, min(9, $compression)), // гарантируем диапазон 0-9
+        ]);
     }
 
     public function getImageFileName(): string
@@ -83,76 +93,85 @@ class ProductMainImage extends BaseImage
         return $this->fileNameFromArt;
     }
 
-    /**
-     * @throws Exception
-     */
-    private function getAbsProductMainImageDir(): string
+    private function sanitizeArt(string $art): string
     {
-        $dir = FS::resolve(ROOT . $this->basePath . $this->productImageDir);
-        if (!is_readable($dir)) throw new Exception("Директория основной картинки продукта не существует.");
-        return $dir;
+        $sanitized = str_replace(self::INVALID_CHARS, '_', $art);
+        return trim(strip_tags($sanitized));
+        // Дополнительно заменяем множественные подчеркивания на одно
+//        return preg_replace('/_+/', '_', $sanitized);
     }
 
-    public function getNameFromArt(): string
-    {
-        $art = str_replace(['/', '//', '\\', '\\\\', '.', '{', '}', '$'], '_', $this->product['art']);
-        $art = trim(strip_tags($art));
-        return $art;
-    }
 
     public static function getFileNameFromArt(Product $product): string
     {
-        $art = str_replace(['/', '//', '\\', '\\\\', '.'], '_', $product['art']);
-        return trim(strip_tags(mb_convert_encoding($art, 'ASCII')));
+        $art       = $product['art'] ?? '';
+        $sanitized = str_replace(['/', '//', '\\', '\\\\', '.'], '_', $art);
+        $sanitized = trim(strip_tags($sanitized));
+
+        // Конвертируем в ASCII для совместимости
+        return mb_convert_encoding($sanitized, 'ASCII', 'UTF-8') ?: 'unknown';
     }
 
-    private function getFileName(): string
+    private function buildFileName(): string
     {
-        $name = $this->nameFromArt;
-        return $name . '.' . $this->file->getClientOriginalExtension();
+        $extension = strtolower($this->file->getClientOriginalExtension());
+        return "{$this->nameFromArt}.{$extension}";
     }
 
     public function getRelativeDestinationPath(): string
     {
-        $dir = FS::resolve($this->basePath . $this->productImageDir);;
-        $name = $this->fileNameFromArt;
-        $path = "$dir$name";
+        $dir  = FS::resolve($this->basePath . $this->productImageDir);
+        $path = "{$dir}{$this->fileNameFromArt}";
         return FS::invertSlashes($path);
     }
 
     public function getAbsoluteDestinationPath(): string
     {
         $dir = FS::resolve(ROOT, $this->basePath . $this->productImageDir);
-
-        if (!is_dir($dir)) error_log(' dir  ------' . $dir . ' ----- is not dir');
-
-        if (!is_writable($dir)) error_log(' dir  ------' . $dir . ' ----- not writable');
-
-        $path = $dir.$this->fileNameFromArt;
-        return $path;
+        $this->validateDirectory($dir);
+        return "{$dir}{$this->fileNameFromArt}";
     }
 
-    /**
-     * @throws Exception
-     */
+    private function getAbsProductMainImageDir(): string
+    {
+        $dir = FS::resolve(ROOT . $this->basePath . $this->productImageDir);
+        $this->validateDirectory($dir);
+        return $dir;
+    }
+
+    private function validateDirectory(string $dir): void
+    {
+        if (!is_dir($dir) || !is_writable($dir)) {
+            $error = "[ProductMainImage] Директория не существует или недоступна для записи";
+            error_log($error . " : {$dir}");
+            response()->json(['popup' => $error]);
+        }
+    }
+
     public function deletePreviousFile(): void
     {
-        $dir      = $this->getAbsProductMainImageDir();
-        $fileName = $this->product['own_properties']['main_image'];
+        $previousImage = $this->product['own_properties']['main_image'] ?? null;
 
-        $path = "$dir$fileName";
-        if (is_readable($path) && !is_dir($path)) {
+        if (empty($previousImage)) {
+            return;
+        }
+
+        $dir  = $this->getAbsProductMainImageDir();
+        $path = "{$dir}{$previousImage}";
+
+        if (is_file($path) && is_writable($path)) {
             unlink($path);
         }
     }
 
+
     public function makeThumb(int $quality = 0, int $sideWidth = 0): self
     {
+        // TODO: реализовать создание миниатюры
         return $this;
     }
-
-    private function decodeBase64Filename($filename): bool
-    {
-        return json_decode('"' . $filename . '"');
-    }
+    // private function decodeBase64Filename($filename): bool
+    // {
+    //     return json_decode('"' . $filename . '"');
+    // }
 }

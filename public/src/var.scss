@@ -1,7 +1,7 @@
 @use "sass:color";
 
-$svg_path:'/storage/app/svg/';
-$srvc_path:'/storage/app/srvc/';
+$svg_path: '/storage/app/svg/';
+$srvc_path: '/storage/app/srvc/';
 
 $color-success: #54bb99;
 $color-main-green: #7ac142;
@@ -88,3 +88,5 @@ $color-option-selected-form: white;
 
 $font-size-table: 0.7rem;
 $font-size: 0.7rem;
+
+$max-width-page: 1310px;

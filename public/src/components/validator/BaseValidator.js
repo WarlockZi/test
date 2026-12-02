@@ -13,8 +13,15 @@ export default class BaseValidator {
   }
 
   parseRules() {
-    this.rules = this.rules.split("|");
-    this.rules = [].map.call(this.rules, (rule) => rule.split(":"));
+    if (Array.isArray(this.rules)) {
+      return;
+    }
+
+    if (typeof this.rules === "string") {
+      this.rules = this.rules.split("|").map((rule) => rule.split(":"));
+    }
+    // this.rules = this.rules.split("|");
+    // this.rules = [].map.call(this.rules, (rule) => rule.split(":"));
   }
   validate(str) {
     this.rules.map((rule) => {

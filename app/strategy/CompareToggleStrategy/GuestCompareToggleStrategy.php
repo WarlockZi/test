@@ -17,7 +17,7 @@ class GuestCompareToggleStrategy implements ICompareToggleStrategy
             $products = Product::query()
                 ->whereIn('1s_id', $productIds)
                 ->get();
-            $product = $products->toArray();
+//            $product = $products->toArray();
 
             return $products;
 

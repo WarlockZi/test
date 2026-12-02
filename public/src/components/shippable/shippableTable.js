@@ -2,6 +2,7 @@ import { debounce, formatter, post } from "../../common";
 import { ael, qa } from "../../constants";
 import CartBadge from "@components/shippable/CartBadge.js";
 import Shippable_row from "@components/shippable/shippable_row.js";
+import YM from "@src/Modules/main/YM/YM.js";
 
 export default class shippableTable {
   constructor(table) {
@@ -34,7 +35,7 @@ export default class shippableTable {
   }
   async handleChange(row) {
     if (this.getTotalCount() === 1) {
-      window.YM?.("tovar_v_korzine");
+      YM("tovar_v_korzine");
     }
 
     const res = await this.toServer(this.dto(row));

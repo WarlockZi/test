@@ -1,5 +1,6 @@
 export default function YM(name, id = 7715905, goal = "reachGoal") {
-  if (window["ym"] === undefined) return;
+  if (window.ym === undefined) return;
+  id = 7715905;
   id = 98155100;
   id = 64313887;
   const consts = {
@@ -14,7 +15,8 @@ export default function YM(name, id = 7715905, goal = "reachGoal") {
     form_submitted: "form_submitted",
     to_messenger: "to_messenger",
     to_social: "to_social",
+    call_me_click: "call_me_click",
     click_search: "poisk_tovarov",
   };
-  window["ym"](id, goal, consts.name);
+  window.ym(id, goal, consts.name);
 }

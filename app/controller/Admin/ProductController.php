@@ -15,6 +15,7 @@ use app\repository\UpdateOrCreateRepository;
 use app\service\AuthService\AuthService;
 use app\service\Breadcrumbs\BreadcrumbsArray;
 use app\service\Breadcrumbs\BreadcrumbsService;
+use app\service\Product\ProductService;
 use app\service\Router\IRequest;
 use Exception;
 use JetBrains\PhpStorm\NoReturn;
@@ -23,22 +24,17 @@ use JetBrains\PhpStorm\NoReturn;
 class ProductController extends AdminscController
 {
     public function __construct(
-        private readonly ProductAction           $actions,
-        private readonly ProductFilterRepository $filterRepo,
+        private readonly ProductService           $service,
         private ProductRepository                $repo,
-        protected string                         $model = Product::class,
     )
     {
         parent::__construct();
     }
 
-    /**
-     * @throws Exception
-     */
     #[NoReturn]
     public function actionSaveMainImage(StoreProductMainImageRequest $request): void
     {
-        $mainImage = $this->actions->saveMainImage($request->validated());
+        $mainImage = $this->service->saveMainImage($request->validated());
         response()->json(compact('mainImage'));
     }
 
@@ -63,21 +59,14 @@ class ProductController extends AdminscController
         response()->popup($message);
     }
 
-    #[NoReturn]
-    public function actionFilter(IRequest $request): void
-    {
-        $res = $this->filterRepo->filterProducts($request);
-        response()->json($res);
-    }
-
     public function actionChangeval(IRequest $request)
     {
-        $this->actions->changeVal($request);
+        $this->service->changeVal($request);
     }
 
     public function actionDeleteunit(IRequest $request): void
     {
-        $this->actions->deleteUnit($request);
+        $this->service->deleteUnit($request);
     }
 
     public function actionDelete(IRequest $request): void
@@ -106,17 +95,17 @@ class ProductController extends AdminscController
 
     public function actionChangeunit(IRequest $request): void
     {
-        $this->actions->changeUnit($request->body());
+        $this->service->changeUnit($request->body());
     }
 
     public function actionChangeunitprice(IRequest $request): void
     {
-        $this->actions->changeUnitPrice($request->body);
+        $this->service->changeUnitPrice($request->body);
     }
 
     public function actionChangepromotion(IRequest $request): void
     {
-        $this->actions->changePromotion($request);
+        $this->service->changePromotion($request);
     }
 
 }

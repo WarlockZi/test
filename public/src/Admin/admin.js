@@ -18,6 +18,7 @@ $(document).ready(async function () {
   new MyCardPanels();
   new MyTables();
   new BottomPanel();
+
   loadPageScripts();
 
   function loadPageScripts() {

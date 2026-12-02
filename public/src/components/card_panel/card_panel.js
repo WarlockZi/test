@@ -1,4 +1,4 @@
-import { $, popup } from "../../common.js";
+import { $ } from "../../common.js";
 import "./card_panel.scss";
 import handleShortlink from "@components/card_panel/short_link.js";
 import handleLike from "@components/card_panel/like.js";

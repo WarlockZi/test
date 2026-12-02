@@ -21,7 +21,6 @@ class AccountCompareToggleStrategy implements ICompareToggleStrategy
         $products = Product::query()
             ->whereHas('compare')
             ->get();
-//        $products        = $products->toArray();
         return $products;
     }
 
@@ -29,9 +28,9 @@ class AccountCompareToggleStrategy implements ICompareToggleStrategy
     {
         $account_id = AuthService::accountId();
         $product    = Product::where('1s_id', $req['product_1s_id'])
-            ->with('compare', function ($q) use ($account_id) {
-                return $q->where('account_id', $account_id);
-            })
+            ->with(['compare', function ($q) use ($account_id) {
+
+            }])
             ->first();
         if ($product->compare) {
             $product->compare->delete();

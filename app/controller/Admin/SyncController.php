@@ -8,7 +8,6 @@ use app\model\User;
 use app\service\AuthService\AuthService;
 use app\service\Fs\FS;
 use app\service\Logger\SyncLogger;
-use app\service\Response;
 use app\service\Router\IRequest;
 use app\service\Storage\SyncStorage;
 use app\service\Sync\Load\LoadCategories;
@@ -33,9 +32,6 @@ class SyncController extends AdminscController
         parent::__construct();
     }
 
-    /**
-     * @throws Exception|Throwable
-     */
     #[NoReturn]
     public function actionLoad(): void
     {
@@ -44,9 +40,6 @@ class SyncController extends AdminscController
         $service->run();
     }
 
-    /**
-     * @throws Exception|Throwable
-     */
     #[NoReturn] public function actionInit(SyncRequest $req): void
     {
         error_log('before log');
@@ -55,9 +48,6 @@ class SyncController extends AdminscController
         $this->service->requestFrom1s($req);
     }
 
-    /**
-     * @throws Exception
-     */
     #[NoReturn] public function actionUploadZip(SyncDownloadZipRequest $req): void
     {
         $file = $req->validated()['file'];
@@ -98,7 +88,6 @@ class SyncController extends AdminscController
 
 
     //load
-
 
     #[NoReturn] public function actionLoadCategories(LoadCategories $loadCategories): void
     {

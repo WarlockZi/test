@@ -8,7 +8,7 @@ use Attribute;
 class Loggable
 {
     public function __construct(
-        public string $level = 'info',
+        public string $level = 'middle',
         public ?string $message = null
     ) {}
 }

@@ -2,10 +2,9 @@
 
 
     <figure class="zoom"
-            style="background-image: url('{!!image(env('PIC_PRODUCT').$product->ownProperties->main_image)!!}');background-repeat: no-repeat;">
-
+            style="background-image: url('{!!$product->main_image!!}');background-repeat: no-repeat;">
         <img
-                src="{!!image(env('PIC_PRODUCT').$product->ownProperties->main_image)!!}"
+                src="{!!$product->main_image!!}"
                 title='{!!$product['name']!!}'
                 alt='{!!$product['name']!!}'
         />

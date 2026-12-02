@@ -13,14 +13,11 @@ class GuestLikeToggleStrategy implements ILikeToggleStrategy
         $ids        = session()->get(self::SESSION_KEY, []);
         $productIds = array_keys($ids);
 
-//        return $query->whereIn('id', $productIds);
         if (!empty($ids)) {
             $products = Product::query()
-//                ->whereHas('like')
                 ->whereIn('1s_id', $productIds)
-//            ->limit(10)
                 ->get();
-            $product = $products->toArray();
+//            $product = $products->toArray();
 
             return $products;
 

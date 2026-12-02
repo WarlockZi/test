@@ -19,25 +19,6 @@ class Image extends Model
         'type', // jpeg                 20
     ];
 
-    public function getFullPath()
-    {
-        $ext  = $this->getExt();
-        $path = $this->path ? "{$this->path}/" : "";
-        if (is_file(ROOT . $path)) {
-            return "/{$this->imagePath}/{$path}{$this->hash}.{$ext}";
-        }
-        return ImageView::noImageSrc();
-    }
-
-    public function getExt()
-    {
-        return $this->type;
-    }
-
-    public function getPath()
-    {
-        return '/' . $this->imagePath . '/' . $this->path . '/';
-    }
 
     public function products()
     {
@@ -54,11 +35,6 @@ class Image extends Model
     public function product()
     {
         return $this->belongsTo(Image::class,);
-    }
-
-    public function tags()
-    {
-        return $this->morphToMany(Tag::class, 'taggable');
     }
 
 }

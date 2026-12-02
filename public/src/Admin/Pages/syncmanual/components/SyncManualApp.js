@@ -11,6 +11,7 @@ export default class SyncManualApp extends Component {
   constructor(containerSelector) {
     super();
     this.containerSelector = containerSelector;
+
     this.stateManager = new SyncManualState();
 
     // URLs
@@ -26,6 +27,8 @@ export default class SyncManualApp extends Component {
 
     // DOM Elements
     this.elements = {
+      serverImport: !!$(`${containerSelector}`).first().dataset.import,
+      serverOffer: !!$(`${containerSelector}`).first().dataset.offer,
       importFile: $(`${containerSelector} #import`).first(),
       offerFile: $(`${containerSelector} #offer`).first(),
       dndfile: $(`${containerSelector} .files-dnds `).first(),
@@ -56,24 +59,24 @@ export default class SyncManualApp extends Component {
     // File Indicators
     this.components.importFile = new FileIndicator({
       element: this.elements.importFile,
-      isVisible: false,
+      isVisible: this.elements.serverImport,
     });
 
     this.components.offerFile = new FileIndicator({
       element: this.elements.offerFile,
-      isVisible: false,
+      isVisible: this.elements.serverOffer,
     });
 
     // No Files Message
     this.components.noFiles = new NoFilesMessage({
       element: this.elements.noFiles,
-      isVisible: true,
+      isVisible: !this.elements.serverOffer && !this.elements.serverImport,
     });
 
     // DND Area
     this.components.dndArea = new DndArea({
       element: this.elements.dndfile,
-      isVisible: true,
+      isVisible: !this.elements.serverOffer || !this.elements.serverImport,
       onFilesDrop: this.handleFilesDrop.bind(this),
     });
 

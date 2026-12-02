@@ -1,7 +1,7 @@
 export default async function lazyLoad(selector, path, event = "click") {
   const HTMLelement = document.querySelector(selector);
   if (!HTMLelement) {
-    console.warn(`selector ${selector} not found`);
+    // console.warn(`selector ${selector} not found`);
     return false;
   }
   const parts = path.split("/");

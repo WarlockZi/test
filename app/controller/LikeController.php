@@ -25,9 +25,7 @@ class LikeController extends AppController
     public function actionIndex(LikeService $service): void
     {
         $liked_products   = $service->index();
-//        $content = LikeView::all($liked_products);
         view('pages.likes', compact(
-//            'content',
             'liked_products'));
     }
 

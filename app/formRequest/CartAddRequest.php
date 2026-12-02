@@ -3,15 +3,10 @@
 namespace app\formRequest;
 
 
-use app\formRequest\baseFormRequests\FormRequest1;
+use app\formRequest\baseFormRequests\FormRequest2;
 
-class CartAddRequest extends FormRequest1
+class CartAddRequest extends FormRequest2
 {
-    public function __construct()
-    {
-        parent::__construct();
-    }
-
     public function rules(): array
     {
         return [

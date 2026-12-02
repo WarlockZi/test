@@ -277,7 +277,7 @@ class ProductFormView
 
     public static function mainImage(Product $product): DndBuilder
     {
-        $img['src']   = image(env('PIC_PRODUCT').$product->ownProperties->main_image);
+        $img['src']   = $product->main_image;
         $img['alt']   = $product->name;
         $img['title'] = $product->name;
         $img['class'] = 'main-image';
