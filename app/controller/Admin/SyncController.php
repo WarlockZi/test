@@ -52,7 +52,7 @@ class SyncController extends AdminscController
     {
         $file = $req->validated()['file'];
         $name = $file->getClientOriginalName();
-        $path = SyncStorage::getSyncPath();
+//        $path = SyncStorage::getSyncPath();
         $file->move(FS::platformSlashes(ROOT . $path), $name);
         $this->zipService
             ->path($path)

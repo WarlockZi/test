@@ -3,39 +3,32 @@
 namespace app\controller\Admin;
 
 
-use app\action\admin\ProductAction;
 use app\formRequest\ContentableRequest;
+use app\formRequest\ProductUpdateRequest;
 use app\formRequest\StoreProductMainImageRequest;
 use app\formView\ProductFormView;
 use app\model\Product;
 use app\model\ProductUnit;
-use app\repository\ProductFilterRepository;
 use app\repository\ProductRepository;
 use app\repository\UpdateOrCreateRepository;
 use app\service\AuthService\AuthService;
-use app\service\Breadcrumbs\BreadcrumbsArray;
 use app\service\Breadcrumbs\BreadcrumbsService;
 use app\service\Product\ProductService;
 use app\service\Router\IRequest;
-use Exception;
 use JetBrains\PhpStorm\NoReturn;
 
 
 class ProductController extends AdminscController
 {
+    protected string $model;
+
     public function __construct(
-        private readonly ProductService           $service,
-        private ProductRepository                $repo,
+        private readonly ProductService $service,
+        private ProductRepository       $repo,
     )
     {
+        $this->model = 'model';
         parent::__construct();
-    }
-
-    #[NoReturn]
-    public function actionSaveMainImage(StoreProductMainImageRequest $request): void
-    {
-        $mainImage = $this->service->saveMainImage($request->validated());
-        response()->json(compact('mainImage'));
     }
 
     #[NoReturn]
@@ -45,29 +38,28 @@ class ProductController extends AdminscController
         if (!$prod) {
             view('admin.product.notFound');
         }
-        $breadcrumbs =  BreadcrumbsService::generate($prod->category, true);
-        $start = microtime(true);
+        $breadcrumbs = BreadcrumbsService::generate($prod->category, true);
+        $start       = microtime(true);
         $catItem     = ProductFormView::edit($prod);
-        $total = microtime(true) - $start;
+        $total       = microtime(true) - $start;
         view('admin.product.edit', compact('catItem', 'breadcrumbs'));
+    }
+    #[NoReturn]
+    public function actionSaveMainImage(StoreProductMainImageRequest $request): void
+    {
+        $mainImage = $this->service->saveMainImage($request->validated());
+        response()->json(compact('mainImage'));
     }
     #[NoReturn]
     public function actionContenteditable(ContentableRequest $request): void
     {
         $validated = $request->validated();
-        $message =         UpdateOrCreateRepository::process($validated, $this->model);
+        $message   = UpdateOrCreateRepository::process($validated, $this->model);
         response()->popup($message);
     }
 
-    public function actionChangeval(IRequest $request)
-    {
-        $this->service->changeVal($request);
-    }
 
-    public function actionDeleteunit(IRequest $request): void
-    {
-        $this->service->deleteUnit($request);
-    }
+
 
     public function actionDelete(IRequest $request): void
     {
@@ -81,24 +73,31 @@ class ProductController extends AdminscController
                 'unit_id' => $unit_id
             ])->first();
 
-            $isFromS       = $productUnit->is_from_1s;
+            $isFromS = $productUnit->is_from_1s;
             if ($isFromS) {
                 $user = AuthService::getUser();
                 $olia = $user->isOlya();
                 if (!$olia) response()->json(['popup' => 'Удалять единицы из 1с может только Оля Ордина']);
             } else {
                 $productUnit->delete();
-                response()->json(['id'=>$unit_id,'popup'=>'Единица удалена']);
+                response()->json(['id' => $unit_id, 'popup' => 'Единица удалена']);
             }
         }
     }
 
-    public function actionChangeunit(IRequest $request): void
+    public function actionChangeunit(ProductUpdateRequest $request): void
     {
-        $this->service->changeUnit($request->body());
+        $request = $request->validated();
+        $this->service->changeUnit($request);
     }
 
-    public function actionChangeunitprice(IRequest $request): void
+    public function actionChangeisshippable(ProductUpdateRequest $req): void
+    {
+        $req = $req->validated();
+        $this->service->Changeisshippable($req);
+    }
+
+    public function actionChangeunitprice(ProductUpdateRequest $request): void
     {
         $this->service->changeUnitPrice($request->body);
     }
@@ -107,6 +106,15 @@ class ProductController extends AdminscController
     {
         $this->service->changePromotion($request);
     }
+    public function actionChangeval(IRequest $request)
+    {
+        $this->service->changeVal($request);
+    }
+    public function actionDeleteunit(IRequest $request): void
+    {
+        $this->service->deleteUnit($request);
+    }
+
 
 }
 

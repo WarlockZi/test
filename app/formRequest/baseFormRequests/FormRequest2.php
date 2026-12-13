@@ -23,6 +23,45 @@ abstract class FormRequest2 extends Request
             $request->files->all(),
             $request->server->all(),
             $request->getContent());
+
+//        if ($this->isJson()) {
+//            $this->initialize(
+//                $this->query->all(),
+//                $this->request->all(),
+//                $this->attributes->all(),
+//                $this->cookies->all(),
+//                $this->files->all(),
+//                $this->server->all(),
+//                $this->getContent()
+//            );
+//        }
+    }
+//    public function all($keys = []): array
+//    {
+//        if ($this->isJson()) {
+//            $content = $this->getContent();
+//            $data = json_decode($content, true);
+//            if (is_array($data)) {
+//                return $data;
+//            }
+//        }
+//        return array_merge(
+//            $this->query->all(),   // $_GET
+//            $this->request->all()  // $_POST
+//        );
+//    }
+    public function isJson(): bool
+    {
+        // Получаем заголовок Content-Type
+        $contentType = $this->headers->get('CONTENT_TYPE');
+
+        // Если заголовка нет, это не JSON
+        if (!$contentType) {
+            return false;
+        }
+
+        // Проверяем наличие слова 'json' в типе контента (например, application/json)
+        return str_contains(strtolower($contentType), 'json');
     }
 
     abstract public function rules(): array;
@@ -67,13 +106,6 @@ abstract class FormRequest2 extends Request
             $this->attributes());
 
         return $validator;
-//        $validator =  Validator::make(
-//            $this->all(),
-//            $this->rules(),
-//            $this->messages(),
-//            $this->attributes()
-//        );
-//        return $validator;
     }
 
     public function validated(): array

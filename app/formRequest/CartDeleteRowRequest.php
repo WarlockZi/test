@@ -3,6 +3,7 @@
 namespace app\formRequest;
 
 use app\formRequest\baseFormRequests\FormRequest2;
+use app\service\AuthService\AuthService;
 
 class CartDeleteRowRequest extends FormRequest2
 {
@@ -26,6 +27,7 @@ class CartDeleteRowRequest extends FormRequest2
     }
     public function authorize(): bool
     {
+        $res = validateCsrfToken(json_decode($this->getContent()));
         return !empty($this->json('phpSession'));
     }
 }

@@ -64,9 +64,11 @@ export default class Table {
   }
 
   async checkboxChange(e) {
-    // const dto = new TableDTO(e.el);
-    const dto = new FieldDTO(e.currentTarget);
-    await post(this.updateOrCreateUrl, dto);
+    const colummnJsCallback = await this.handleCallbacks(e.target, this);
+    if (!colummnJsCallback) {
+      // const dto = new FieldDTO(e.currentTarget);
+      // await post(this.updateOrCreateUrl, dto);
+    }
   }
 
   async selectChange(e) {
@@ -177,7 +179,6 @@ export default class Table {
       const colummnJsCallback = this.handleCallbacks(target, this);
       if (!colummnJsCallback) {
         const DTO = new FieldDTO(target);
-        // const DTO = new TableDTO(target);
         const res = await post(this.updateOrCreateUrl, DTO);
         if (DTO.id === "0" && res?.id) {
           this.setRowCellsId(target, res?.id);
@@ -379,7 +380,6 @@ export default class Table {
     // Поменять направление
     this.directions[index] = direction === "asc" ? "desc" : "asc";
 
-    // Добавить новую строку
     newRows.forEach(
       function (newRow) {
         newRow = Array.from(newRow);
@@ -416,12 +416,11 @@ export default class Table {
         // TODO: collect all selectid in this row and remove selected options
 
         new SearchableSelect(select, { selected });
-        // select.remove();
       }
     });
   }
 
-  setCheckboxes() {
+  async setCheckboxes() {
     const checkboxes = this.table[qa]("[my-checkbox]");
     [].forEach.call(checkboxes, (checkbox) => {
       checkbox[ael]("change", this.checkboxChange.bind(this));

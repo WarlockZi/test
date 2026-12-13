@@ -12,7 +12,9 @@ use ZipArchive;
 
 class SyncActions
 {
-    public function __construct(private readonly SyncLogger $logger)
+    public function __construct(
+        private readonly SyncLogger $logger
+    )
     {
     }
 

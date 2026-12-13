@@ -1,6 +1,5 @@
-import { $, newObjAndFiles2FormData, post, time } from "../../../common.js";
+import { $, newObjAndFiles2FormData, post } from "../../../common.js";
 import Dnd from "../../../components/dnd/dnd.js";
-import Catalog_item from "@src/Modules/admin/catalog_item/catalog_item.js";
 import MyQuills from "@src/components/quill/MyQuills.js";
 
 export default class product {
@@ -8,11 +7,8 @@ export default class product {
     new Dnd($("[dnd]").first(), this.addMainImage.bind(this));
     // debugger;
     new MyQuills();
-
-    // const el = $(".item-wrap").first();
-    // const c = new Catalog_item(el);
   }
-  async addMainImage(files, target) {
+  async addMainImage(files) {
     const url = "/adminsc/product/saveMainImage";
     const data = newObjAndFiles2FormData(this.DTO(), files[0]);
     const imageContainer = $("img.main-image").first();

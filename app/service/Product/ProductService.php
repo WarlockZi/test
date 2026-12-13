@@ -26,18 +26,18 @@ class ProductService
     public function saveMainImageOld(array $validated){
         $product = Product::where('1s_id', $validated['productSId'])->first();
 
-        $productMainImage = new ProductMainImage();
-        $productMainImage->save($product?->toArray(), $validated['file']);
-
+        $productMainImage = new ProductMainImage($product, $validated['file']);
+        $productMainImage->save();
         $main_im = $productMainImage->getImageFileName();
+
         return [$main_im, $product];
 
     }
 
     public function saveMainImage(array $validated): string
     {
-        [$main_im, $product] = $this->saveMainImageOld($validated);
-        $product->ownProperties->update(['main_image' => $main_im]);
+        [$main_image, $product] = $this->saveMainImageOld($validated);
+        $product->ownProperties->update(['main_image' => $main_image]);
         return $product->main_image;
     }
 
@@ -72,7 +72,37 @@ class ProductService
         response()->popup('единица не найдена');
 
     }
+    public function Changeisshippable(array $req): void
+    {
+        $productId   = $req['id'];
+        $prevId      = $req['prevUnitId'];
+        $nextId      = $req['nextUnitId'];
+        $productUnit = ProductUnit::query()
+            ->where([
+                'product_1s_id' => $productId,
+                'unit_id' => $prevId,
+            ])
+            ->first();
+        if (!$productUnit && $prevId === "0") {
+            ProductUnit::create([
+                'product_1s_id' => $productId,
+                'unit_id' => $nextId,
+            ]);
+            response()->popup('единица добавлена');
+        }
 
+        if ($nextId === "0") {
+            $productUnit->delete();
+            response()->popup('единица удалена');
+
+        }
+        if ($prevId !== "0" && $nextId !== "0") {
+            $productUnit->update(['unit_id' => $nextId]);
+            response()->popup('единица изменена');
+        }
+        response()->popup('единица не найдена');
+
+    }
     public function changeUnitPrice(array $req): void
     {
         $product = Product::find($req['productId']);

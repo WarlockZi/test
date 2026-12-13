@@ -7,9 +7,8 @@ use app\formRequest\SyncManualDownloadArchiviRequest;
 use app\formRequest\SyncManualDownloadFileRequest;
 use app\service\Archive\ArchiveService;
 use app\service\Fs\FS;
-use app\service\Logger\SyncLogger;
 use app\service\Logger\SyncSuccessLogger;
-use app\service\Storage\StorageLog;
+use app\service\Storage\Storage;
 use app\service\Storage\SyncStorage;
 use app\service\Sync\Load\LoadService;
 use app\service\Sync\SyncService;
@@ -20,7 +19,6 @@ use Throwable;
 class SyncmanualController extends AdminscController
 {
     public function __construct(
-        private readonly SyncLogger  $logger,
         private readonly SyncService $service,
         private readonly ZipService  $zipService,
     )
@@ -48,7 +46,7 @@ class SyncmanualController extends AdminscController
             $service->moveFilesLoaded();
             $service->logger->write('**************');
 
-            $service->loadCategories();
+//            $service->loadCategories();
             response()->json(['pupup' => 'категории успешно загружены',
                 'loaded' => 'category',
                 'bottom' => date('Y-m-d H:i:s') . ' - Категории загружены']);
@@ -57,6 +55,7 @@ class SyncmanualController extends AdminscController
             response()->popup('Ошибка загрузки ' . $exception->getMessage());
         }
     }
+
     public function actionLoadcategories(LoadService $service): void
     {
         try {
@@ -72,7 +71,7 @@ class SyncmanualController extends AdminscController
     public function actionLoadproducts(LoadService $service): void
     {
         try {
-            $service->loadProducts();
+//            $service->loadProducts();
             response()->json(['popup' => 'товары успешно загружены',
                 'loaded' => 'product',
                 'bottom' => date('Y-m-d H:i:s') . ' - Товары загружены']);
@@ -84,7 +83,8 @@ class SyncmanualController extends AdminscController
     public function actionLoadprices(LoadService $service): void
     {
         try {
-            $service->loadPrices();
+//            $service->loadPrices();
+
             response()->withLog(new SyncSuccessLogger)->json([
                 'popup' => 'цены успешно загружены',
                 'loaded' => 'price',
@@ -106,26 +106,33 @@ class SyncmanualController extends AdminscController
     #[NoReturn]
     public function actionIndex(): void
     {
-        $loadFiles = SyncStorage::getUnzippedFiles();
-        $logs      = StorageLog::getFileContent('sync/success.txt');
-        $logLines  = explode("\n", trim($logs));
+        $loadFiles = $this->service->loadFiles();
+        $logLines  = $this->service->logLines();
+
         view('admin.sync.sync_manual', compact('loadFiles', 'logLines'));
     }
 
-    public function actionCleansuccesslog(StorageLog $storageLogger): void
+    public function actionApi(): void
     {
-        $storageLogger->cleanFile('sync/success.txt');
-        $logs     = $storageLogger::getFileContent('sync/success.txt');
-        $logLines = explode("\n", trim($logs));
+        $loadFiles = $this->service->loadFiles();
+        $logLines  = $this->service->logLines();
+        response()->json(compact('loadFiles', 'logLines'));
+    }
+
+    public function actionCleansuccesslog(): void
+    {
+        Storage::disk('logs')->put('sync/success.txt', '');
+        $logLines  = $this->service->logLines();
         response()->json(['popup' => 'Логи очищены', 'logLines' => $logLines]);
     }
 
     public function actionDeletefiles(SyncmanualActions $actions, SyncStorage $store): void
     {
-        $actions::deleteAllFiles($store);
+        $this->service->deleteAllFiles($store);
         $loadFiles = SyncStorage::getUnzippedFiles();
         response()->json($loadFiles);
     }
+
 
 }
 

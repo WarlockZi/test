@@ -8,14 +8,10 @@
   gap: 20px;
   flex-wrap: wrap;
 
-
-
-
   .files-list {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    padding: 25px;
 
     .files-dnds {
       &.invisible {
@@ -100,7 +96,8 @@
   }
 
   .buttons-group {
-    display: grid;
+    display: flex;
+    flex-direction: column;
     gap: 10px;
 
   }

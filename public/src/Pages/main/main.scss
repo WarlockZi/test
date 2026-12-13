@@ -15,8 +15,13 @@
 @use '@src/components/popup';
 @use "@src/components/breadcrumbs";
 @use "hero_banners";
-//@use "../cart/cart";
+
 @use "@src/Main/demis/index";
+
+//@use "@src/font/rubik.scss";
+ 
+
+
 
 @keyframes blinking {
   50% {
@@ -183,7 +188,7 @@
       color: var.$color-title;
       font-size: clamp(.9rem, 7vw, 2rem);
       line-height: clamp(0.9rem, 7vw, 2rem);
-      width: clamp(155px, 86vw, 350px);
+      width: clamp(155px, 86vw, 370px);
     }
 
     .advantage__cards-wrap {

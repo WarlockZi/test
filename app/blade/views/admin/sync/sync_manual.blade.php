@@ -1,11 +1,12 @@
 @extends('layouts.admin.admin')
 
 @section('content')
+{{--    @deb--}}
     @php
         use app\view\components\Icon\Icon;
 
-        $import_exists = !is_null($loadFiles['import']);
-        $offer_exists = !is_null($loadFiles['offer']);
+        $import_exists = !isset($loadFiles['import']);
+        $offer_exists = !isset($loadFiles['offer']);
 
         $showDnd = (!$import_exists || !$offer_exists)?'slide-out':'';
 
@@ -18,11 +19,19 @@
     @endphp
 
 {{--    @deb--}}
-    <div class="sync-manual" data-jsmodule="syncmanual" data-import="{!!$import_exists!!}" data-offer="{!!$offer_exists!!}">
+    <div class="sync-manual" data-jsmodule="syncmanual">
 
 
         <div class="files-list">
+            <div class="buttons-group">
 
+                <button id="start-sync" class="button button-rounded {!!$buttonDisabled!!}">
+                    <span class="btn__text">Загрузить обновление</span>
+                    <span class="btn__spinner"></span>
+                </button>
+
+                <button id="delete-files" class="button button-rounded ">Удалить файлы</button>
+            </div>
             <div class="files-dnds {!!$showDnd!!}">
                 <fieldset id="importDnd">
                     <legend>Перетащить файлы (можно сразу оба)</legend>
@@ -36,15 +45,7 @@
 
             <p id='import' class="file {{$showImport}}">import0_1.xml</p>
 
-            <div class="buttons-group">
 
-                <button id="start-sync" class="button button-rounded {!!$buttonDisabled!!}">
-                    <span class="btn__text">Загрузить обновление</span>
-                    <span class="btn__spinner"></span>
-                </button>
-
-                <button id="delete-files" class="button button-rounded ">Удалить файлы</button>
-            </div>
         </div>
 
 

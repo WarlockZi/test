@@ -188,8 +188,7 @@ class ProductFormView
                     ColumnBuilder::build('Пониж коэфф')
                         ->emptyRow('')
                         ->width('clamp(40px,7vw,55px)')
-                        ->data(['pivot' => 'units', 'field' => 'divider'])
-                        ->data(['jscallback' => 'changemultiplier'])
+                        ->data(['jscallback' => 'changemultiplier','pivot' => 'units', 'field' => 'divider'])
                         ->callback(function ($unit) {
                             return $unit->pivot->divider ?? '';
                         })
@@ -219,6 +218,10 @@ class ProductFormView
                                 ->data(['id' => 0, 'pivot' => 'units', 'field' => 'is_shippable'])
                                 ->get()->toHtml();
                         })
+                        ->data(['pivot' => 'units',
+                            'field' => 'is_shippable',
+                            'jscallback' => 'changeisshippable'
+                        ])
                         ->callback(function ($unit) {
                             return CheckboxBuilder::build()
                                 ->checked($unit->pivot->is_shippable)
@@ -237,8 +240,7 @@ class ProductFormView
                 )
                 ->column(
                     ColumnBuilder::build('Из 1s')
-                        ->data([
-                            'pivot' => 'units',
+                        ->data(['pivot' => 'units',
                             'field' => 'from_1s',
                         ])
                         ->callback(function ($unit) {

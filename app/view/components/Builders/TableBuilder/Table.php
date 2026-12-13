@@ -77,7 +77,7 @@ class Table
 
     public function del(): static
     {
-        $this->columns['del'] = ColumnBuilder::build('del')
+        $this->columns['del'] = ColumnBuilder::build('Удал')
             ->headerClass('head del')
             ->headerIcon(Icon::trashIcon())
             ->class('cell del')

@@ -5,27 +5,10 @@ namespace app\service;
 use app\model\Product;
 use app\model\ProductUnit;
 use app\service\Fs\FS;
-use app\service\Image\BaseImage;
-use app\service\Image\ProductMainImage;
-use app\service\Logger\FileLogger;
 use JetBrains\PhpStorm\NoReturn;
 
 class HelpersService
 {
-
-    public static function setMainImages(): void
-    {
-        $products = Product::all();
-        foreach ($products as $product) {
-            $name      = ProductMainImage::getFileNameFromArt($product);
-
-            $pmi       = new BaseImage();
-            $mainImage = $pmi->getImageFile('product', $name, null);
-
-            $product->ownProperties->main_image = $mainImage;
-            $product->ownProperties->save();
-        }
-    }
 
     private function getArt(string $ar): string
     {
@@ -55,10 +38,7 @@ class HelpersService
     public static function copyUnits()
     {
         $unitables = Product::all();
-//        ProductUnit::query()
-////            ->whereNull('product_1s_id')
-//            ->whereNull('unit_id')
-//            ->delete();
+
         foreach ($unitables as $unitable) {
             $prodUnit = ProductUnit::query()
                 ->where('product_1s_id', $unitable['1s_id'])
@@ -152,70 +132,7 @@ class HelpersService
         echo xdebug_time_index() . ' сек. <br>';
     }
 
-    public function serve()
-    {
-        $host = '127.0.0.1';
-//		$host = 'localhost';
-        $ports = [4000];
-        $self  = new self;
 
-        foreach ($self->ports as $port) {
-            $errno  = null;
-            $errstr = null;
 
-            $connection = @fsockopen($self->host, $port, $errno, $errstr);
-
-            if (is_resource($connection)) {
-//				$command = "npx kill-port $port";
-//				$output = exec($command);
-//				fclose($connection);
-////				echo '<p>' . $self->host . ':' . $port . ' ' . '(' . getservbyport($port, 'tcp') . ') is open.</p>' . "\n";
-//				$output = shell_exec('npm run serve');
-
-            } else {
-//				$output = shell_exec('npm run serve');
-//				$output = shell_exec('npm run serve');
-//				echo "<p>{$self->host}:{$port} is not responding. Error {$errno}: {$errstr} </p>" . "\n";
-            }
-        }
-    }
-
-    private function copyBaseUnits()
-    {
-        $p = Product::all()->toArray();
-        foreach ($p as $pr) {
-            $model = [
-                'product_1s_id' => $pr['1s_id'],
-                'unit_id' => $pr['base_unit'],
-                'divider' => 1,
-                'is_base' => 1,
-            ];
-            ProductUnit::create($model);
-        }
-    }
-
-// clean ports and start port 4000
-
-    private function cleanBaseUnits()
-    {
-        $duplicates = ProductUnit::select('product_1s_id', 'unit_id', 'divider', 'is_base')
-            ->groupBy('product_1s_id', 'unit_id', 'divider', 'is_base')
-            ->havingRaw('COUNT(*) > 1')
-            ->get();
-
-        $logger = new FileLogger();
-        $logger->write('duplicates->count -' . $duplicates->count());
-        if (!$duplicates->count()) return null;
-        foreach ($duplicates as $duplicate) {
-            $res = ProductUnit::where('product_1s_id', $duplicate->product_1s_id)
-                ->where('unit_id', $duplicate->unit_id)
-                ->where('divider', $duplicate->divider)
-                ->where('is_base', $duplicate->is_base)
-                ->orderBy('unit_id', 'asc')
-                ->skip(1)
-                ->delete();
-        }
-        return true;
-    }
 
 }

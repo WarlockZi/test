@@ -2,12 +2,11 @@
 
 namespace app\model;
 
-use app\view\Image\ImageView;
+
 use Illuminate\Database\Eloquent\Model;
 
 class Image extends Model
 {
-
     public $timestamps = true;
     public $imagePath = 'Pic';
 

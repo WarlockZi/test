@@ -42,13 +42,9 @@ class SyncmanualActions
         }
     }
 
-    public static function deleteAllFiles(SyncStorage $store): void
+    public static function deleteAllFiles(string $store): void
     {
-        $dir   = $store::getUnzippedDir();
-        $files = $store->getFiles($dir);
-        foreach ($files as $file) {
-            unlink($file);
-        }
+
     }
 
 

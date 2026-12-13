@@ -1,5 +1,5 @@
 export default class SyncManualState {
-  constructor() {
+  constructor(props) {
     this.listeners = [];
     this.state = {
       isLoading: {
@@ -10,11 +10,12 @@ export default class SyncManualState {
         loadPrices: false,
         cleanSuccessLog: false,
       },
+      noFiles: !props?.loadFiles.import && !props?.loadFiles.offer,
       files: {
-        import: null,
-        offer: null,
+        import: props?.loadFiles.import ?? false,
+        offer: props?.loadFiles.offer ?? false,
       },
-      logs: [],
+      logs: props?.logLines ?? [],
       dndVisible: true,
     };
   }
@@ -24,7 +25,6 @@ export default class SyncManualState {
   }
 
   setState(updater) {
-
     this.state =
       typeof updater === "function"
         ? updater(this.state)

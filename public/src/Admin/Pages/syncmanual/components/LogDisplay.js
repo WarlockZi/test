@@ -10,11 +10,22 @@ export default class LogDisplay extends Component {
   }
 
   init() {
+    this.loadLogsFromDOM();
     this.render();
   }
+  loadLogsFromDOM() {
+    const existingLogs = this.container.querySelectorAll(".log-string");
 
+    if (existingLogs.length > 0) {
+      const domLogs = Array.from(existingLogs).map((el) => el.innerText);
+
+      this.logs = [...this.logs, ...domLogs];
+      this.lastRenderedLength = this.logs.length;
+    }
+  }
   render() {
-    this.container.innerText = "";
+    this.container.innerHTML = "";
+
     this.logs.forEach((log) => {
       const messageDiv = document.createElement("div");
       messageDiv.classList.add("log-string");
@@ -30,6 +41,8 @@ export default class LogDisplay extends Component {
 
   clear() {
     this.logs = [];
+    this.lastRenderedLength = 0;
+    this.container.innerHTML = "";
     this.render();
   }
 }

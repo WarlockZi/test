@@ -2,13 +2,12 @@
 
 namespace app\service\Sync;
 
+use app\service\Fs\FS;
 use app\service\Logger\SyncLogger;
-use app\service\Storage\SyncStorage;
+use app\service\Storage\Storage;
 use app\service\Sync\Load\LoadService;
 use app\service\Zip\ZipErrorMessages;
-use Exception;
 use JetBrains\PhpStorm\NoReturn;
-use Throwable;
 
 
 class SyncService
@@ -25,12 +24,15 @@ class SyncService
         protected LoadService $loadService,
         protected SyncLogger  $logger,
         private SyncActions   $actions,
+        private string        $storagePath = '/storage/app/sync/',
+        private string        $unzippedPath = 'unzipped/',
+        private string        $loadedPath = 'loaded/',
     )
     {
         $this->actions = new SyncActions($this->logger);
 
-        $this->archiveDir  = SyncStorage::getSyncPath();
-        $this->unzippedDir = SyncStorage::getUnzippedDir();
+        $this->archiveDir  = $this->storagePath;
+        $this->unzippedDir = FS::ensureDir($this->storagePath, $this->unzippedPath);;
 
         $this->importFile = $this->unzippedDir . env("SYNC_IMPORT_FILE");
         $this->offerFile  = $this->unzippedDir . env("SYNC_OFFER_FILE");
@@ -85,5 +87,44 @@ class SyncService
         $this->zipFileFullPath = $this->actions->saveFiles($this->archiveDir);
         $this->actions->unzip($this);
     }
+
+    public function deleteAllFiles(): void
+    {
+        $dir = FS::ensureDir($this->storagePath, $this->unzippedPath);
+//        $dir   = $store::getUnzippedDir();
+//        $files = $store->getFiles($dir);
+        $files = FS::files($dir);
+//        getFiles($dir);
+        foreach ($files as $file) {
+            unlink($file);
+        }
+    }
+
+    public function logLines(): array
+    {
+
+        $logs = Storage::disk('logs')->get('sync\success.txt');
+        if ($logs) {
+            return explode("\n", trim($logs));
+        }
+        return [];
+    }
+
+    public function loadFiles(): array
+    {
+        $loadFiles = Storage::disk('sync')->files('unzipped', 'xml');
+        $files     = [];
+        foreach ($loadFiles as $file) {
+            $filename = str_replace('unzipped/', '', $file);
+            if ($filename === env('SYNC_IMPORT_FILE')) {
+                $files['import'] = 0;
+            }
+            if ($filename === env('SYNC_OFFER_FILE')) {
+                $files['offer'] = 0;
+            }
+        }
+        return $files;
+    }
+
 }
 

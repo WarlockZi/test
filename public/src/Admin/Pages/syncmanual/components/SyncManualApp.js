@@ -8,11 +8,10 @@ import Button from "./Button.js";
 import LogDisplay from "./LogDisplay.js";
 
 export default class SyncManualApp extends Component {
-  constructor(containerSelector) {
+  constructor(containerSelector, props) {
     super();
-    this.containerSelector = containerSelector;
 
-    this.stateManager = new SyncManualState();
+    this.stateManager = new SyncManualState(props);
 
     // URLs
     this.urls = {
@@ -27,8 +26,6 @@ export default class SyncManualApp extends Component {
 
     // DOM Elements
     this.elements = {
-      serverImport: !!$(`${containerSelector}`).first().dataset.import,
-      serverOffer: !!$(`${containerSelector}`).first().dataset.offer,
       importFile: $(`${containerSelector} #import`).first(),
       offerFile: $(`${containerSelector} #offer`).first(),
       dndfile: $(`${containerSelector} .files-dnds `).first(),
@@ -56,12 +53,12 @@ export default class SyncManualApp extends Component {
   }
 
   initializeComponents() {
-    // File Indicators
+    // import File Indicator
     this.components.importFile = new FileIndicator({
       element: this.elements.importFile,
       isVisible: this.elements.serverImport,
     });
-
+    // offer File Indicator
     this.components.offerFile = new FileIndicator({
       element: this.elements.offerFile,
       isVisible: this.elements.serverOffer,
@@ -81,32 +78,35 @@ export default class SyncManualApp extends Component {
     });
 
     // Buttons
+    // start
     this.components.startSyncButton = new Button({
       element: this.elements.startSyncButton,
       onClick: this.handleStartSync.bind(this),
-      isDisabled: true,
+      isDisabled:
+        !this.components.offerFile.isVisible &&
+        !this.components.importFile.isVisible,
     });
-
+    //del files
     this.components.deleteFilesButton = new Button({
       element: this.elements.deleteFilesButton,
       onClick: this.handleDeleteFiles.bind(this),
     });
-
+    //category
     this.components.loadCategoriesButton = new Button({
       element: this.elements.loadCategoriesButton,
       onClick: this.handleLoadCategories.bind(this),
     });
-
+    //products
     this.components.loadProductsButton = new Button({
       element: this.elements.loadProductsButton,
       onClick: this.handleLoadProducts.bind(this),
     });
-
+    //prices
     this.components.loadPricesButton = new Button({
       element: this.elements.loadPricesButton,
       onClick: this.handleLoadPrices.bind(this),
     });
-
+    //clean logs
     this.components.cleanSuccessLogButton = new Button({
       element: this.elements.cleanSuccessLogButton,
       onClick: this.handleCleanSuccessLog.bind(this),
@@ -193,10 +193,7 @@ export default class SyncManualApp extends Component {
           if (pricesRes?.loaded === "price") {
             const message = pricesRes?.message;
             if (message) {
-              this.stateManager.setState((state) => ({
-                ...state,
-                logs: [...state.logs, message],
-              }));
+              this.loaded(message);
             }
           }
         }
@@ -207,6 +204,20 @@ export default class SyncManualApp extends Component {
         isLoading: { ...state.isLoading, startSync: false },
       }));
     }
+  }
+  loaded(message) {
+    this.stateManager.setState((state) => {
+      return {
+        ...state,
+        files: {
+          import: false,
+          offer: false,
+        },
+        noFiles: true,
+        dndVisible: true,
+        logs: [...state.logs, message],
+      };
+    });
   }
 
   async handleDeleteFiles() {
@@ -291,12 +302,14 @@ export default class SyncManualApp extends Component {
     try {
       const res = await post(this.urls.cleanSuccessLog);
 
-      if (res?.logLines) {
-        this.stateManager.setState((state) => ({
-          ...state,
-          logs: [],
-        }));
-      }
+      // if (res?.logLines.length) {
+      this.stateManager.setState((state) => ({
+        ...state,
+        logs: [],
+      }));
+      // } else {
+      //   this.components.logDisplay.clear();
+      // }
     } finally {
       this.stateManager.setState((state) => ({
         ...state,
@@ -305,10 +318,9 @@ export default class SyncManualApp extends Component {
     }
   }
 
-  async handleFilesDrop(files, dnd) {
+  async handleFilesDrop(files) {
     if (!files || files.length === 0) return;
 
-    // Validation
     if (files.length > 2) {
       await popup.show("Можно только 2 файла");
       return;

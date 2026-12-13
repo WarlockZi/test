@@ -7,6 +7,7 @@ use app\service\Fs\FS;
 use Exception;
 use Intervention\Image\Drivers\Gd\Driver;
 use Intervention\Image\ImageManager;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 class ProductMainImage extends BaseImage
 {
@@ -21,10 +22,12 @@ class ProductMainImage extends BaseImage
 
     private const INVALID_CHARS = ['/', '//', '\\', '\\\\', '.', '{', '}', '$'];
     private const PNG_MAX_COMPRESSION = 9;
-    protected array $product;
-    protected $file;
 
-    public function __construct()
+
+    public function __construct(
+        protected Product $product,
+        protected UploadedFile $file
+    )
     {
         parent::__construct();
 
@@ -34,10 +37,10 @@ class ProductMainImage extends BaseImage
     }
 
 
-    public function save(array $product, $file): self
+    public function save(): self
     {
-        $this->product = $product;
-        $this->file = $file;
+//        $this->product = $product;
+//        $this->file    = $file;
         $this->preparePaths();
         $this->deletePreviousFile();
 
@@ -121,7 +124,7 @@ class ProductMainImage extends BaseImage
     public function getRelativeDestinationPath(): string
     {
         $dir  = FS::resolve($this->basePath . $this->productImageDir);
-        $path = "{$dir}{$this->fileNameFromArt}";
+        $path = "{$dir}{$this->buildFileName()}";
         return FS::invertSlashes($path);
     }
 
@@ -129,7 +132,7 @@ class ProductMainImage extends BaseImage
     {
         $dir = FS::resolve(ROOT, $this->basePath . $this->productImageDir);
         $this->validateDirectory($dir);
-        return "{$dir}{$this->fileNameFromArt}";
+        return "{$dir}{$this->buildFileName()}";
     }
 
     private function getAbsProductMainImageDir(): string
