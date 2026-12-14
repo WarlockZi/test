@@ -149,9 +149,7 @@ export default class Table {
 
   getIds() {
     const els = $(this.table)[0].querySelectorAll("[data-id]");
-    return [].filter.call(els, function (el) {
-      return el.dataset.id !== "0";
-    });
+    return Array.from(els).filter((el) => el.dataset.id !== "0");
   }
 
   handlePaste(e) {

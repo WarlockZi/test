@@ -1,157 +1,143 @@
 import { $, post } from "@src/common.js";
 
 export default class Callbacks {
-  async changeunit(target, table, detail) {
-    const prev = detail.prev;
-    const next = detail.next;
-    const cells = table.getRowCells(prev);
-    const url = `/adminsc/product/changeunit`;
-
-    setCellsId(cells, next);
-
-    const dto = {
-      productId: $("[data-sid]").first()?.dataset?.sid,
+  constructor() {
+    this.product_sid = $(".item-wrap").first()?.dataset?.sid;
+    this.table = null;
+    this.FIELDS = {
+      FROM_1S: "from_1s",
+      PRICE: "price",
+      DIVIDER: "divider",
+      MULTIPLIER: "multiplier",
+    };
+  }
+  getRowCells(table, prev) {
+    return table.getRowCells(prev);
+  }
+  setCellsId(cells, next) {
+    [].forEach.call(cells, (cell) => (cell.dataset.id = next));
+  }
+  changeUnitDTO(detail) {
+    return {
+      productId: this.product_sid,
       prevUnitId: detail?.prev,
       nextUnitId: detail?.next,
     };
+  }
+
+  async changeunit(target, table, detail) {
+    const prev = detail.prev;
+    const next = detail.next;
+    const cells = this.getRowCells(table, prev);
+
+    this.setCellsId(cells, next);
+
+    const url = `/adminsc/product/changeunit`;
+    const dto = this.changeUnitDTO(detail);
     const res = await post(url, dto);
-
-    // function setSelectId(next) {
-    //   const cellWrapper = target.closest("[data-id]");
-    //   cellWrapper.dataset.id = next;
-    // }
-
-    function setCellsId(cells, next) {
-      [].forEach.call(cells, (cell) => (cell.dataset.id = next));
-    }
   }
 
   changemultiplier(target, table) {
+    const unitId = target.dataset.id;
+    const cells = this.getTargetCells(table, unitId);
+
+    const basePrice = this.getBasePriceFrom1s(table);
+    if (!basePrice && basePrice !== 0) return;
+
+    const [dividerVal, multiplierVal] = this.handleMutualExclusion(
+      target,
+      cells,
+    );
+
+    const newPrice = this.setNewPrice(
+      basePrice,
+      dividerVal,
+      multiplierVal,
+      cells,
+    );
+
+    this.sendUpdateToServer(
+      unitId,
+      dividerVal,
+      multiplierVal,
+      parseFloat(newPrice),
+    );
+  }
+  handleMutualExclusion(target, cells) {
+    const targetField = target?.dataset?.field;
+    if (!targetField) return;
+
+    const isDividerTarget = targetField === this.FIELDS.DIVIDER;
+    const isMultiplierTarget = targetField === this.FIELDS.MULTIPLIER;
+
+    if (isDividerTarget) {
+      cells.multiplier.innerText = "";
+    } else if (isMultiplierTarget) {
+      cells.divider.innerText = "";
+    }
+
+    const dividerVal = cells.divider?.innerText
+      ? parseFloat(cells.divider.innerText)
+      : null;
+    const multiplierVal = cells.multiplier?.innerText
+      ? parseFloat(cells.multiplier.innerText)
+      : null;
+    return [dividerVal, multiplierVal];
+  }
+  sendUpdateToServer(unitId, divider, multiplier, price) {
+    const dto = {
+      productId: this.product_sid,
+      unitId,
+      divider: divider,
+      multiplier: multiplier,
+      price,
+    };
+
+    post("/adminsc/product/changemultiplier", dto);
+  }
+  getTargetCells(table, unitId) {
+    const initCells = Array.from(
+      document.querySelectorAll(`[data-row][data-id='${unitId}']`),
+    );
+    return {
+      price: table.getCellByDataField(initCells, this.FIELDS.PRICE),
+      divider: table.getCellByDataField(initCells, this.FIELDS.DIVIDER),
+      multiplier: table.getCellByDataField(initCells, this.FIELDS.MULTIPLIER),
+    };
+  }
+  getBasePriceFrom1s(table) {
     const rows = table.getRows();
-    getPerUnitPrice(rows, target);
-
-    // function recalculatePrices() {
-    //   rows.forEach(
-    //     (row, unitId) => {
-    //       if (unitId === 0) return; //this is empty row
-    //
-    //       const from1sCell = table.getCellByDataField(row, "from_1s");
-    //       if (from1sCell.innerText) return;
-    //
-    //       const multiplierCell = table.getCellByDataField(row, "divider");
-    //       const multiplier_1Cell = table.getCellByDataField(row, "multiplier");
-    //       const priceCell = table.getCellByDataField(row, "price");
-    //
-    //       const divider = multiplierCell ? multiplierCell.innerText : null;
-    //       const multiplier = multiplier_1Cell ? multiplierCell.innerText : null;
-    //       if (divider || multiplier) {
-    //         priceCell.innerText = divider * perUnitPrice;
-    //         productUnitUpdate(priceCell);
-    //       }
-    //     },
-    //     [perUnitPrice],
-    //   );
-    // }
-
-    function getPriceFrom1s(rows) {
-      for (let i = 1; i < Object.keys(rows).length; i++) {
-        let key = Object.keys(rows)[i];
-        const row = rows[key];
-        const from1sCell = table.getCellByDataField(row, "from_1s");
-        if (from1sCell.innerText) {
-          const from1sPriceCell = table.getCellByDataField(row, "price");
-          return +from1sPriceCell.innerText;
-        }
-      }
-      return null;
-    }
-
-    function eatherDividerOrMultiplier(target, multiplierCell, dividerCell) {
-      if (dividerCell?.innerText && multiplierCell?.innerText) {
-        if (target.dataset.field === "divider") {
-          multiplierCell.innerText = "";
-        } else if (target.dataset.field === "multiplier") {
-          dividerCell.innerText = "";
-        }
+    const rowList = Object.values(rows);
+    for (const row of rowList) {
+      const from1sCell = table.getCellByDataField(row, this.FIELDS.FROM_1S);
+      if (from1sCell?.innerText) {
+        const priceCell = table.getCellByDataField(row, this.FIELDS.PRICE);
+        return parseFloat(priceCell?.innerText) || null;
       }
     }
-
-    function renderPrice(divider, multiplier, priceCell, from1sPrice) {
-      let perUnitPrice;
-      if (divider) {
-        perUnitPrice = (from1sPrice / divider).toFixed(2);
-        priceCell.innerText = perUnitPrice;
-      } else if (multiplier) {
-        perUnitPrice = (from1sPrice * multiplier).toFixed(2);
-        priceCell.innerText = perUnitPrice;
-      } else {
-        perUnitPrice = from1sPrice;
-      }
-      return perUnitPrice;
-    }
-
-    function getPerUnitPrice(rows, target) {
-      if (Object.keys(rows).length < 2) return;
-      const from1sPrice = getPriceFrom1s(rows);
-      const productId = getProductId(target);
-
-      for (let i = 1; i < Object.keys(rows).length; i++) {
-        let key = Object.keys(rows)[i];
-        const from1sCell = table.getCellByDataField(rows[key], "from_1s");
-        if (from1sCell.innerText) continue;
-
-        const priceCell = table.getCellByDataField(rows[key], "price");
-        const dividerCell = table.getCellByDataField(rows[key], "divider");
-        const multiplierCell = table.getCellByDataField(
-          rows[key],
-          "multiplier",
-        );
-
-        eatherDividerOrMultiplier(target, multiplierCell, dividerCell);
-
-        const divider = dividerCell?.innerText ?? null;
-        const multiplier = multiplierCell?.innerText ?? null;
-        const perUnitPrice = renderPrice(
-          divider,
-          multiplier,
-          priceCell,
-          from1sPrice,
-        );
-
-        productUnitUpdate(
-          +productId,
-          +key,
-          dividerCell.innerText,
-          multiplierCell.innerText,
-          +perUnitPrice,
-        );
-      }
-    }
-    function getProductId(target) {
-      return (
-        target?.closest(".item-wrap")?.dataset?.id ??
-        target?.dataset?.id ??
-        target?.parentNode?.dataset?.id
-      );
-    }
-    function productUnitUpdate(productId, unitId, divider, multiplier, price) {
-      divider = divider ? divider : null;
-      multiplier = multiplier ? multiplier : null;
-      const dto = {
-        productId,
-        unitId,
-        divider,
-        multiplier,
-        price,
-      };
-      const res = post("/adminsc/product/changeunitprice", dto);
-    }
+    return null;
   }
 
+  setNewPrice(basePrice, divider, multiplier, cells) {
+    if (!basePrice) return "0.00";
 
+    let calculatedPrice = basePrice;
 
-  async changeisshippable(target) {
-    const productId = getProductId(target);
+    if (divider && divider > 0) {
+      calculatedPrice = basePrice / divider;
+    } else if (multiplier && multiplier > 0) {
+      calculatedPrice = basePrice * multiplier;
+    }
+    const newPrice = calculatedPrice.toFixed(2);
+
+    if (cells.price) {
+      cells.price.innerText = newPrice;
+    }
+    return newPrice;
+  }
+
+  async changeisshippable(target, table, detail) {
+    const productId = this.product_sid;
     const unitId = +target.parentNode.dataset.id;
     const isShippable = +target.checked;
     const dto = {
@@ -159,13 +145,7 @@ export default class Callbacks {
       unitId,
       isShippable,
     };
-    function getProductId(target) {
-      return (
-        target?.closest(".item-wrap")?.dataset?.id ??
-        target?.dataset?.id ??
-        target?.parentNode?.dataset?.id
-      );
-    }
+
     const res = post("/adminsc/product/changeisshippable", dto);
   }
 

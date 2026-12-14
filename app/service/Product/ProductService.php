@@ -7,6 +7,7 @@ use app\model\ProductUnit;
 use app\service\Image\ProductMainImage;
 use app\service\Router\IRequest;
 use JetBrains\PhpStorm\NoReturn;
+use Throwable;
 
 class ProductService
 {
@@ -23,7 +24,8 @@ class ProductService
             404);
     }
 
-    public function saveMainImageOld(array $validated){
+    public function saveMainImageOld(array $validated)
+    {
         $product = Product::where('1s_id', $validated['productSId'])->first();
 
         $productMainImage = new ProductMainImage($product, $validated['file']);
@@ -43,7 +45,7 @@ class ProductService
 
     public function changeUnit(array $req): void
     {
-        $productId   = $req['id'];
+        $productId   = $req['productId'];
         $prevId      = $req['prevUnitId'];
         $nextId      = $req['nextUnitId'];
         $productUnit = ProductUnit::query()
@@ -72,53 +74,38 @@ class ProductService
         response()->popup('единица не найдена');
 
     }
+
     public function Changeisshippable(array $req): void
     {
-        $productId   = $req['id'];
-        $prevId      = $req['prevUnitId'];
-        $nextId      = $req['nextUnitId'];
-        $productUnit = ProductUnit::query()
-            ->where([
-                'product_1s_id' => $productId,
-                'unit_id' => $prevId,
-            ])
-            ->first();
-        if (!$productUnit && $prevId === "0") {
-            ProductUnit::create([
-                'product_1s_id' => $productId,
-                'unit_id' => $nextId,
-            ]);
-            response()->popup('единица добавлена');
-        }
-
-        if ($nextId === "0") {
-            $productUnit->delete();
-            response()->popup('единица удалена');
-
-        }
-        if ($prevId !== "0" && $nextId !== "0") {
-            $productUnit->update(['unit_id' => $nextId]);
-            response()->popup('единица изменена');
-        }
-        response()->popup('единица не найдена');
-
-    }
-    public function changeUnitPrice(array $req): void
-    {
-        $product = Product::find($req['productId']);
         try {
-            $product->units()
-                ->where('unit_id', $req['unitId'])
-                ->first()->pivot->update([
-                    'price' => $req['price'],
-                    'divider' => $req['divider'],
-                    'multiplier' => $req['multiplier']
-                ]);
+            $productUnit = ProductUnit::query()
+                ->where([
+                    'product_1s_id' => $req['productId'],
+                    'unit_id' => $req['unitId'],
+                ])
+                ->first()
+                ->update(['is_shippable' => $req['isShippable']]);
+            response()->popup('единица обновлена');
+        } catch (Throwable $exception) {
+            response()->popup('единица не найдена');
+        }
+    }
+
+    public function changeMultiplier(array $req): void
+    {
+        try {
+            $pu = ProductUnit::query()->where([
+                'product_1s_id' => $req['productId'],
+                'unit_id' => $req['unitId'],
+            ])->first()->update([
+                'price' => $req['price'],
+                'divider' => $req['divider'],
+                'multiplier' => $req['multiplier'],
+            ]);
             response()->json(['popup' => 'Изменен']);
         } catch (Throwable $exception) {
             response()->json(['popup' => 'цена единицы не поменялась. Ошибка']);
         }
-
     }
 
     public function deleteUnit(IRequest $req): void

@@ -19,17 +19,17 @@ class ProductUpdateRequest extends FormRequest2
                 'unitId' => 'required|numeric',
                 'isShippable' => 'required|numeric',
             ],
-            'changemultiplier' => [
-                'id' => 'required|string',
+            'changeunit' => [
+                'productId' => 'required|string',
                 'prevUnitId' => 'required|string',
                 'nextUnitId' => 'required|string',
             ],
-            'changeunit' => [
+            'changemultiplier' => [
                 'productId' => 'required|string',
                 'unitId' => 'required|string',
-                'divider' => 'required|string',
-                'multiplier' => 'required|string',
-                'price' => 'required|string',
+                'divider' => 'sometimes|nullable|string',
+                'multiplier' => 'sometimes|nullable|string',
+                'price' => 'required|numeric',
             ],
         };
     }
@@ -44,17 +44,26 @@ class ProductUpdateRequest extends FormRequest2
                 'unitId.required' => 'требуется unit.id',
                 'isShippable.required' => 'требуется product_unit.is_shippable',
             ],
-            'changemultiplier' => [
+            'changeunit' => [
                 'productId.required' => 'требуется product.id',
                 'prevUnitId.required' => 'требуется старый unit.id',
                 'nextUnitId.required' => 'требуется новый unit.id',
             ],
-            'changeunit' => [
+            'changemultiplier' => [
                 'productId.required' => 'требуется product.id',
+                'productId.string' => 'product.sid не строка',
+
                 'unitId.required' => 'требуется unit.id',
+                'unitId.string' => 'unit.id не строка',
+
                 'divider.required' => 'требуется число делителя',
+                'divider.string' => 'делитель не строка',
+
                 'multiplier.required' => 'требуется  число множителя',
+                'multiplier.string' => 'множитель не строка',
+
                 'price.required' => 'требуется цена',
+                'price.numeric' => 'цена не число',
             ],
         };
 

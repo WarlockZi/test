@@ -215,7 +215,7 @@ class ProductFormView
                         ->emptyRow(function () {
                             return CheckboxBuilder::build()
                                 ->checked(true)
-                                ->data(['id' => 0, 'pivot' => 'units', 'field' => 'is_shippable'])
+                                ->data(['pivot' => 'units', 'field' => 'is_shippable'])
                                 ->get()->toHtml();
                         })
                         ->data(['pivot' => 'units',
@@ -225,7 +225,7 @@ class ProductFormView
                         ->callback(function ($unit) {
                             return CheckboxBuilder::build()
                                 ->checked($unit->pivot->is_shippable)
-                                ->data(['id' => $unit->pivot->id, 'pivot' => 'units', 'field' => 'is_shippable'])
+                                ->data(['pivot' => 'units', 'field' => 'is_shippable'])
                                 ->get()->toHtml();
                         })
                         ->get()

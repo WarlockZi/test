@@ -32,19 +32,6 @@ class ProductController extends AdminscController
     }
 
     #[NoReturn]
-    public function actionEdit(IRequest $request): void
-    {
-        $prod = $this->repo->edit($request->id);
-        if (!$prod) {
-            view('admin.product.notFound');
-        }
-        $breadcrumbs = BreadcrumbsService::generate($prod->category, true);
-        $start       = microtime(true);
-        $catItem     = ProductFormView::edit($prod);
-        $total       = microtime(true) - $start;
-        view('admin.product.edit', compact('catItem', 'breadcrumbs'));
-    }
-    #[NoReturn]
     public function actionSaveMainImage(StoreProductMainImageRequest $request): void
     {
         $mainImage = $this->service->saveMainImage($request->validated());
@@ -57,7 +44,6 @@ class ProductController extends AdminscController
         $message   = UpdateOrCreateRepository::process($validated, $this->model);
         response()->popup($message);
     }
-
 
 
 
@@ -97,9 +83,9 @@ class ProductController extends AdminscController
         $this->service->Changeisshippable($req);
     }
 
-    public function actionChangeunitprice(ProductUpdateRequest $request): void
+    public function actionChangeMultiplier(ProductUpdateRequest $request): void
     {
-        $this->service->changeUnitPrice($request->body);
+        $this->service->changeMultiplier($request->validated());
     }
 
     public function actionChangepromotion(IRequest $request): void
@@ -114,7 +100,19 @@ class ProductController extends AdminscController
     {
         $this->service->deleteUnit($request);
     }
-
+    #[NoReturn]
+    public function actionEdit(IRequest $request): void
+    {
+        $prod = $this->repo->edit($request->id);
+        if (!$prod) {
+            view('admin.product.notFound');
+        }
+        $breadcrumbs = BreadcrumbsService::generate($prod->category, true);
+        $start       = microtime(true);
+        $catItem     = ProductFormView::edit($prod);
+        $total       = microtime(true) - $start;
+        view('admin.product.edit', compact('catItem', 'breadcrumbs'));
+    }
 
 }
 
