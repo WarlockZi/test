@@ -95,7 +95,6 @@ class Storage
     protected function getFullPath(string $path): string
     {
         $cleanPath = ltrim($path, '/\\');
-        response()->json(['popup'=>$this->diskRoot]);
         return $this->diskRoot . $cleanPath;
     }
     public function files(?string $directory = null, ?string $extension = null): array
