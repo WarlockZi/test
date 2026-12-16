@@ -41,7 +41,6 @@ export default class SyncManualApp extends Component {
       logStrings: $(".log-strings").first(),
     };
 
-    // Child Components
     this.components = {};
 
     this.init();
@@ -56,18 +55,20 @@ export default class SyncManualApp extends Component {
     // import File Indicator
     this.components.importFile = new FileIndicator({
       element: this.elements.importFile,
-      isVisible: this.elements.serverImport,
+      isVisible: this.stateManager.getState().files.import,
     });
     // offer File Indicator
     this.components.offerFile = new FileIndicator({
       element: this.elements.offerFile,
-      isVisible: this.elements.serverOffer,
+      isVisible: this.stateManager.getState().files.offer,
     });
 
     // No Files Message
     this.components.noFiles = new NoFilesMessage({
       element: this.elements.noFiles,
-      isVisible: !this.elements.serverOffer && !this.elements.serverImport,
+      isVisible:
+        this.stateManager.getState().files.import &&
+        this.stateManager.getState().files.offer,
     });
 
     // DND Area
