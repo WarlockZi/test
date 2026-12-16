@@ -45,10 +45,10 @@ class Storage
         $fullPath = $this->getFullPath($path);
 
         if (!file_exists($fullPath)) {
-            response(null, 500)->popup("Файл не найден: {$path}");
+            response(null, 500)->popup("Файл не найден: {$fullPath}");
         }
         if (!is_readable($fullPath)) {
-            response(null, 500)->popup("нет прав читать файл: {$path}");
+            response(null, 500)->popup("нет прав читать файл: {$fullPath}");
         }
 
         return file_get_contents($fullPath);
