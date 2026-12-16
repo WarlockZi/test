@@ -102,7 +102,6 @@ class SyncService
 
     public function logLines(): array
     {
-
         $logs = Storage::disk('logs')->get('sync\success.txt');
         if ($logs) {
             return explode("\n", trim($logs));

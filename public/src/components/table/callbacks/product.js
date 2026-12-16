@@ -3,7 +3,6 @@ import { $, post } from "@src/common.js";
 export default class Callbacks {
   constructor() {
     this.product_sid = $(".item-wrap").first()?.dataset?.sid;
-    this.table = null;
     this.FIELDS = {
       FROM_1S: "from_1s",
       PRICE: "price",
@@ -38,100 +37,94 @@ export default class Callbacks {
   }
 
   changemultiplier(target, table) {
-    const unitId = target.dataset.id;
-    const cells = this.getTargetCells(table, unitId);
+    this.target = target;
+    this.table = table;
+    this.unitId = target.dataset.id;
+    this.cells = this.getTargetCells();
 
-    const basePrice = this.getBasePriceFrom1s(table);
+    const basePrice = this.getBasePriceFrom1s();
     if (!basePrice && basePrice !== 0) return;
 
-    const [dividerVal, multiplierVal] = this.handleMutualExclusion(
-      target,
-      cells,
-    );
+    this.handleMutualExclusion();
 
-    const newPrice = this.setNewPrice(
-      basePrice,
-      dividerVal,
-      multiplierVal,
-      cells,
-    );
+    const newPrice = this.setNewPrice(basePrice);
 
-    this.sendUpdateToServer(
-      unitId,
-      dividerVal,
-      multiplierVal,
-      parseFloat(newPrice),
-    );
+    this.sendUpdateToServer(parseFloat(newPrice));
   }
-  handleMutualExclusion(target, cells) {
-    const targetField = target?.dataset?.field;
+  handleMutualExclusion() {
+    const targetField = this.target?.dataset?.field;
     if (!targetField) return;
 
     const isDividerTarget = targetField === this.FIELDS.DIVIDER;
     const isMultiplierTarget = targetField === this.FIELDS.MULTIPLIER;
 
     if (isDividerTarget) {
-      cells.multiplier.innerText = "";
+      this.cells.multiplier.innerText = "";
     } else if (isMultiplierTarget) {
-      cells.divider.innerText = "";
+      this.cells.divider.innerText = "";
     }
 
-    const dividerVal = cells.divider?.innerText
-      ? parseFloat(cells.divider.innerText)
+    this.dividerVal = this.cells.divider?.innerText
+      ? parseInt(this.cells.divider.innerText)
       : null;
-    const multiplierVal = cells.multiplier?.innerText
-      ? parseFloat(cells.multiplier.innerText)
+    this.multiplierVal = this.cells.multiplier?.innerText
+      ? parseInt(this.cells.multiplier.innerText)
       : null;
-    return [dividerVal, multiplierVal];
   }
-  sendUpdateToServer(unitId, divider, multiplier, price) {
+  sendUpdateToServer(price) {
     const dto = {
       productId: this.product_sid,
-      unitId,
-      divider: divider,
-      multiplier: multiplier,
+      unitId: this.unitId,
+      divider: this.dividerVal,
+      multiplier: this.multiplierVal,
       price,
     };
 
     post("/adminsc/product/changemultiplier", dto);
   }
-  getTargetCells(table, unitId) {
+  getTargetCells() {
     const initCells = Array.from(
-      document.querySelectorAll(`[data-row][data-id='${unitId}']`),
+      document.querySelectorAll(`[data-row][data-id='${this.unitId}']`),
     );
     return {
-      price: table.getCellByDataField(initCells, this.FIELDS.PRICE),
-      divider: table.getCellByDataField(initCells, this.FIELDS.DIVIDER),
-      multiplier: table.getCellByDataField(initCells, this.FIELDS.MULTIPLIER),
+      price: this.table.getCellByDataField(initCells, this.FIELDS.PRICE),
+      divider: this.table.getCellByDataField(initCells, this.FIELDS.DIVIDER),
+      multiplier: this.table.getCellByDataField(
+        initCells,
+        this.FIELDS.MULTIPLIER,
+      ),
     };
   }
-  getBasePriceFrom1s(table) {
-    const rows = table.getRows();
+  getBasePriceFrom1s() {
+    const rows = this.table.getRows();
     const rowList = Object.values(rows);
     for (const row of rowList) {
-      const from1sCell = table.getCellByDataField(row, this.FIELDS.FROM_1S);
+      const from1sCell = this.table.getCellByDataField(
+        row,
+        this.FIELDS.FROM_1S,
+      );
       if (from1sCell?.innerText) {
-        const priceCell = table.getCellByDataField(row, this.FIELDS.PRICE);
+        const priceCell = this.table.getCellByDataField(row, this.FIELDS.PRICE);
         return parseFloat(priceCell?.innerText) || null;
       }
     }
     return null;
   }
 
-  setNewPrice(basePrice, divider, multiplier, cells) {
+  setNewPrice(basePrice) {
     if (!basePrice) return "0.00";
 
     let calculatedPrice = basePrice;
 
-    if (divider && divider > 0) {
-      calculatedPrice = basePrice / divider;
-    } else if (multiplier && multiplier > 0) {
-      calculatedPrice = basePrice * multiplier;
+    if (this.dividerVal && this.dividerVal > 0) {
+      calculatedPrice = basePrice / this.dividerVal;
+    } else if (this.multiplier && this.multiplier > 0) {
+      calculatedPrice = basePrice * this.multiplier;
     }
     const newPrice = calculatedPrice.toFixed(2);
 
-    if (cells.price) {
-      cells.price.innerText = newPrice;
+    if (this.cells.price) {
+      this.cells.price.innerText = newPrice;
     }
     return newPrice;
   }

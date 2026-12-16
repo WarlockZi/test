@@ -7,7 +7,6 @@ use app\formRequest\SyncManualDownloadArchiviRequest;
 use app\formRequest\SyncManualDownloadFileRequest;
 use app\service\Archive\ArchiveService;
 use app\service\Fs\FS;
-use app\service\Logger\SyncSuccessLogger;
 use app\service\Storage\Storage;
 use app\service\Storage\SyncStorage;
 use app\service\Sync\Load\LoadService;
@@ -84,11 +83,13 @@ class SyncmanualController extends AdminscController
     {
         try {
 //            $service->loadPrices();
+            $message = date('Y-m-d H:i:s') . ' - Синхронизация прошла успешно';
+            Storage::disk('logs')->put('sync/success.txt', $message);
 
-            response()->withLog(new SyncSuccessLogger)->json([
+            response()->json([
+                'message' => $message,
                 'popup' => 'цены успешно загружены',
                 'loaded' => 'price',
-                'message' => date('Y-m-d H:i:s') . ' - Синхронизация прошла успешно',
                 'bottom' => date('Y-m-d H:i:s') . ' - Цены загружены'],
             );
         } catch (Throwable $exception) {
@@ -121,8 +122,8 @@ class SyncmanualController extends AdminscController
 
     public function actionCleansuccesslog(): void
     {
-        Storage::disk('logs')->put('sync/success.txt', '');
-        $logLines  = $this->service->logLines();
+        Storage::disk('logs')->clean('sync/success.txt');
+        $logLines = $this->service->logLines();
         response()->json(['popup' => 'Логи очищены', 'logLines' => $logLines]);
     }
 

@@ -85,13 +85,10 @@ class ProductController extends AdminscController
 
     public function actionChangeMultiplier(ProductUpdateRequest $request): void
     {
-        $this->service->changeMultiplier($request->validated());
+        $request = $request->validated();
+        $this->service->changeMultiplier($request);
     }
 
-    public function actionChangepromotion(IRequest $request): void
-    {
-        $this->service->changePromotion($request);
-    }
     public function actionChangeval(IRequest $request)
     {
         $this->service->changeVal($request);
@@ -113,6 +110,9 @@ class ProductController extends AdminscController
         $total       = microtime(true) - $start;
         view('admin.product.edit', compact('catItem', 'breadcrumbs'));
     }
-
+    public function actionChangepromotion(IRequest $request): void
+    {
+        $this->service->changePromotion($request);
+    }
 }
 

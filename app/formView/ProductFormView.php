@@ -150,8 +150,7 @@ class ProductFormView
     protected static function units(Product $product): array
     {
         try {
-
-            $p = $product->toArray();
+//            $p = $product->toArray();
             return Table::build($product->units)
                 ->data([
                     'jscallbacksfile' => 'product',

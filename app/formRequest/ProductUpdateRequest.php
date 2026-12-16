@@ -27,8 +27,8 @@ class ProductUpdateRequest extends FormRequest2
             'changemultiplier' => [
                 'productId' => 'required|string',
                 'unitId' => 'required|string',
-                'divider' => 'sometimes|nullable|string',
-                'multiplier' => 'sometimes|nullable|string',
+                'divider' => 'sometimes|nullable|int',
+                'multiplier' => 'sometimes|nullable|int',
                 'price' => 'required|numeric',
             ],
         };
@@ -57,10 +57,10 @@ class ProductUpdateRequest extends FormRequest2
                 'unitId.string' => 'unit.id не строка',
 
                 'divider.required' => 'требуется число делителя',
-                'divider.string' => 'делитель не строка',
+                'divider.string' => 'делитель не число',
 
                 'multiplier.required' => 'требуется  число множителя',
-                'multiplier.string' => 'множитель не строка',
+                'multiplier.string' => 'множитель не число',
 
                 'price.required' => 'требуется цена',
                 'price.numeric' => 'цена не число',

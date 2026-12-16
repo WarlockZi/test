@@ -45,7 +45,7 @@ class Storage
         $fullPath = $this->getFullPath($path);
 
         if (!file_exists($fullPath)) {
-            response(null, 500)->popup("Файл не найден: {$fullPath}");
+            response(null, 500)->popup("Файл не найден: {$path}");
         }
 
         return file_get_contents($fullPath);
@@ -60,9 +60,19 @@ class Storage
             mkdir($dir, 0755, true);
         }
 
-        return file_put_contents($fullPath, $content) !== false;
+        return file_put_contents($fullPath, "\n".$content, FILE_APPEND) !== false;
     }
+    public function clean(string $path): bool
+    {
+        $fullPath = $this->getFullPath($path);
+        $dir      = dirname($fullPath);
 
+        if (!is_dir($dir)) {
+            mkdir($dir, 0755, true);
+        }
+
+        return file_put_contents($fullPath, "") !== false;
+    }
     public function delete(string $path): bool
     {
         $fullPath = $this->getFullPath($path);
