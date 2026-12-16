@@ -108,6 +108,7 @@ class SyncService
 
     public function loadFiles(): array
     {
+
         $loadFiles = Storage::disk('sync')->files('unzipped', 'xml');
         $files     = [];
         foreach ($loadFiles as $file) {
