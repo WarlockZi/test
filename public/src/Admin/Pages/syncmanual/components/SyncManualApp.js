@@ -115,7 +115,7 @@ export default class SyncManualApp extends Component {
     // Log Display
     this.components.logDisplay = new LogDisplay({
       container: this.elements.logStrings,
-      logs: [],
+      logs: this.stateManager.getState().logs,
     });
   }
 

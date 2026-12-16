@@ -8,7 +8,6 @@ use app\service\Fs\FS;
 
 class Storage
 {
-    protected string $storagePath;
     protected string $file;
     protected string $relativePath;
     protected array|false $files;
@@ -18,7 +17,6 @@ class Storage
 
     public function __construct(string $rootPath)
     {
-        $this->storagePath = storage_path();
         $this->diskRoot    = rtrim(FS::resolve($rootPath), '/\\') . DIRECTORY_SEPARATOR;
     }
 
@@ -45,10 +43,10 @@ class Storage
         $fullPath = $this->getFullPath($path);
 
         if (!file_exists($fullPath)) {
-            response(null, 500)->popup("Файл не найден: {$fullPath}");
+            response(status: 500)->popup("Файл не найден: {$fullPath}");
         }
         if (!is_readable($fullPath)) {
-            response(null, 500)->popup("нет прав читать файл: {$fullPath}");
+            response(status: 500)->popup("нет прав читать файл: {$fullPath}");
         }
 
         return file_get_contents($fullPath);
@@ -137,26 +135,4 @@ class Storage
 
         return $files;
     }
-
-
-
-
-//    public static function getFile(string $file): string
-//    {
-//        $self = new static(storage_path()); // Передаем корень, иначе diskRoot будет пустым
-//        return $self->storagePath . $file;
-//    }
-
-
-    public static function getFileContent(string $file): false|string
-    {
-        $self = new static(storage_path());
-        $path = $self->storagePath . $file;
-        if (is_file($path) && is_readable($path)) {
-            return file_get_contents($path);
-        }
-        $path = FS::createFileIfNotExist($path);
-        return file_get_contents($path);
-    }
-
 }

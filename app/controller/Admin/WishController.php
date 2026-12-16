@@ -2,22 +2,21 @@
 
 namespace app\controller\Admin;
 
-use app\action\admin\WishAction;
+use app\service\Storage\Storage;
 use app\service\Storage\StorageProd;
 use JetBrains\PhpStorm\NoReturn;
 
 class WishController extends AdminscController
 {
-    public function __construct(
-        protected WishAction $actions,
-    )
+    public function __construct()
     {
         parent::__construct();
     }
 
-    #[NoReturn] public function actionIndex(): void
+    #[NoReturn]
+    public function actionIndex(): void
     {
-        $content = $this->actions->wishes();
+        $content = Storage::disk('app')->get('userData\wish.txt');
         view('admin.wish.wish', ['content' => $content]);
     }
 

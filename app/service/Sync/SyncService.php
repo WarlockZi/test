@@ -113,10 +113,10 @@ class SyncService
         foreach ($loadFiles as $file) {
             $filename = str_replace('unzipped/', '', $file);
             if ($filename === env('SYNC_IMPORT_FILE')) {
-                $files['import'] = 0;
+                $files['import'] = true;
             }
             if ($filename === env('SYNC_OFFER_FILE')) {
-                $files['offer'] = 0;
+                $files['offer'] = true;
             }
         }
         return $files;

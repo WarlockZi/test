@@ -12,8 +12,8 @@ export default class SyncManualState {
       },
       noFiles: !props?.loadFiles.import && !props?.loadFiles.offer,
       files: {
-        import: props?.loadFiles.import ?? false,
-        offer: props?.loadFiles.offer ?? false,
+        import: !!props?.loadFiles.import,
+        offer: !!props?.loadFiles.offer,
       },
       logs: props?.logLines ?? [],
       dndVisible: true,
