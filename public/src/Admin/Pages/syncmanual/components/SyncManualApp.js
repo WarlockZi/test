@@ -52,29 +52,29 @@ export default class SyncManualApp extends Component {
   }
 
   initializeComponents() {
+    const importFile = this.stateManager.getState().files.import;
+    const offerFile = this.stateManager.getState().files.offer;
     // import File Indicator
     this.components.importFile = new FileIndicator({
       element: this.elements.importFile,
-      isVisible: this.stateManager.getState().files.import,
+      isVisible: importFile,
     });
     // offer File Indicator
     this.components.offerFile = new FileIndicator({
       element: this.elements.offerFile,
-      isVisible: this.stateManager.getState().files.offer,
+      isVisible: offerFile,
     });
 
     // No Files Message
     this.components.noFiles = new NoFilesMessage({
       element: this.elements.noFiles,
-      isVisible:
-        this.stateManager.getState().files.import &&
-        this.stateManager.getState().files.offer,
+      isVisible: !importFile && !offerFile,
     });
 
     // DND Area
     this.components.dndArea = new DndArea({
       element: this.elements.dndfile,
-      isVisible: !this.elements.serverOffer || !this.elements.serverImport,
+      isVisible: !importFile || !offerFile,
       onFilesDrop: this.handleFilesDrop.bind(this),
     });
 
