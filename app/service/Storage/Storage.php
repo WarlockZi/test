@@ -47,6 +47,9 @@ class Storage
         if (!file_exists($fullPath)) {
             response(null, 500)->popup("Файл не найден: {$path}");
         }
+        if (!is_readable($fullPath)) {
+            response(null, 500)->popup("нет прав читать файл: {$path}");
+        }
 
         return file_get_contents($fullPath);
     }

@@ -91,10 +91,7 @@ class SyncService
     public function deleteAllFiles(): void
     {
         $dir = FS::ensureDir($this->storagePath, $this->unzippedPath);
-//        $dir   = $store::getUnzippedDir();
-//        $files = $store->getFiles($dir);
         $files = FS::files($dir);
-//        getFiles($dir);
         foreach ($files as $file) {
             unlink($file);
         }

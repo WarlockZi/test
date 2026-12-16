@@ -107,10 +107,11 @@ class SyncmanualController extends AdminscController
     #[NoReturn]
     public function actionIndex(): void
     {
-        $loadFiles = $this->service->loadFiles();
-        $logLines  = $this->service->logLines();
+//        $loadFiles = $this->service->loadFiles();
+//        $logLines  = $this->service->logLines();
 
-        view('admin.sync.sync_manual', compact('loadFiles', 'logLines'));
+        view('admin.sync.sync_manual');
+//        view('admin.sync.sync_manual', compact('loadFiles', 'logLines'));
     }
 
     public function actionApi(): void

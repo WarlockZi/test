@@ -78,7 +78,7 @@
             </div>
 
             <div class="log-strings">
-                @if($logLines)
+                @if(isset($logLines))
                     @foreach($logLines as $text)
                         <div class="log-string">{!!$text!!}</div>
                     @endforeach
