@@ -118,8 +118,8 @@ export default class Callbacks {
 
     if (this.dividerVal && this.dividerVal > 0) {
       calculatedPrice = basePrice / this.dividerVal;
-    } else if (this.multiplier && this.multiplier > 0) {
-      calculatedPrice = basePrice * this.multiplier;
+    } else if (this.multiplierVal && this.multiplierVal > 0) {
+      calculatedPrice = basePrice * this.multiplierVal;
     }
     const newPrice = calculatedPrice.toFixed(2);
 
