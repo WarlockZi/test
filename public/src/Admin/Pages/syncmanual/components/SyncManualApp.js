@@ -303,14 +303,10 @@ export default class SyncManualApp extends Component {
     try {
       const res = await post(this.urls.cleanSuccessLog);
 
-      // if (res?.logLines.length) {
       this.stateManager.setState((state) => ({
         ...state,
         logs: [],
       }));
-      // } else {
-      //   this.components.logDisplay.clear();
-      // }
     } finally {
       this.stateManager.setState((state) => ({
         ...state,
