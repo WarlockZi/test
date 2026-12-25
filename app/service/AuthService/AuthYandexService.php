@@ -11,6 +11,7 @@ class AuthYandexService
     {
     }
 
+
     public function exchangeCode(): array
     {
         [$clientId, $clientSecret, $redirectUri, $scope] = $this->getYandexOptions();
