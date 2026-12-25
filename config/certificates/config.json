@@ -4,12 +4,12 @@
       "localhost",
       "192.168.1.44",
       "127.0.0.1",
-      "172.18.64.1",
+      "172.30.80.1",
       "172.19.144.1"
     ],
     "hash": {
-      "key": "2162cdfcfbbe6de535e230d676e81e358ded882a0abd5ce7684fbe2485382aec",
-      "cert": "5b875634d8b3f69425666a89c414033df0bb272e706095f9518821d1059d09d0"
+      "key": "27a541570e46f5ad21e1eef07bd891b7b851f3ed54c0f19f7bac048dfcce6292",
+      "cert": "fd6ae219f0787eed5b5feafef18eefddc13777e56c75d03772dfd22ddaf1aeec"
     }
   },
   "configFilePath": "D:\\OSPanel\\domains\\vi-prod\\config\\certificates\\config.json"

@@ -63,7 +63,7 @@ class AuthYandexService
     public function getYandexOptions(): array
     {
         $clientId     = DEV ? env('YANDEX_CLIENTID_DEV') : env('YANDEX_CLIENTID_PROD');
-        $clientSecret = DEV ? env('YANDEX_CLIENTID_DEV') : env('YANDEX_CLIENT_SECRET_PROD');
+        $clientSecret = DEV ? env('YANDEX_CLIENT_SECRET_DEV') : env('YANDEX_CLIENT_SECRET_PROD');
         $uri          = DEV ? env('YANDEX_REDIRECT_URI_DEV') : env('YANDEX_REDIRECT_URI_PROD');
         $scope        = 'login:email login:info login:birthday login:avatar';
         return [$clientId, $clientSecret, $uri, $scope];
