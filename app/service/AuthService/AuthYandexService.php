@@ -38,14 +38,14 @@ class AuthYandexService
 
     public function getYandexCode(): void
     {
-        [$clientId, $clientSecret, $redirectUri] = $this->getYandexOptions();
+        [$clientId, $clientSecret, $redirectUri, $scope] = $this->getYandexOptions();
 
         if (!isset($_GET['code'])) {
             $client = new YandexIdClient(
                 clientId: $clientId,
                 clientSecret: $clientSecret,
                 redirectUri: $redirectUri,
-                scope: 'login:email login:middle',
+                scope: $scope,
                 forceConfirm: false,
                 authBase: 'https://oauth.yandex.ru',
                 userInfoEndpoint: 'https://login.yandex.ru/info',
@@ -65,7 +65,7 @@ class AuthYandexService
         $clientId     = DEV ? env('YANDEX_CLIENTID_DEV') : env('YANDEX_CLIENTID_PROD');
         $clientSecret = DEV ? env('YANDEX_CLIENTID_DEV') : env('YANDEX_CLIENT_SECRET_PROD');
         $uri          = DEV ? env('YANDEX_REDIRECT_URI_DEV') : env('YANDEX_REDIRECT_URI_PROD');
-        $scope        = 'login:email login:middle';
+        $scope        = 'login:email login:info login:birthday login:avatar';
         return [$clientId, $clientSecret, $uri, $scope];
     }
 
