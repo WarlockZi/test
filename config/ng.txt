@@ -1,0 +1,156 @@
+server {
+    server_name vitexopt.ru www.vitexopt.ru;
+    charset UTF-8;
+    index index.php index.html;
+    disable_symlinks if_not_owner from=$root_path;
+    include /etc/nginx/vhosts-includes/*.conf;
+    include /etc/nginx/vhosts-resources/vitexopt.ru/*.conf;
+    access_log /var/www/httpd-logs/vitexopt.ru.access.log;
+    error_log /var/www/httpd-logs/vitexopt.ru.error.log notice;
+    ssi on;
+    
+    set $root_path /var/www/vitexopt/data/www/vitexopt.ru;
+    root $root_path;
+    
+    location /public/ {
+        location ~ \.php$ {
+            deny all;
+        }
+    }
+    
+    location /storage/ {
+        location ~ \.php$ {
+            deny all;
+        }
+    }
+    
+    # Обработка статических файлов
+    location ~* ^.+\.(webp|jpg|jpeg|gif|png|svg|js|css|mp3|ogg|mpe?g|avi|zip|gz|bz2?|rar|swf)$ {
+        try_files $uri $uri/ =404;
+    }
+    
+    # Обработка PHP через FastCGI
+    location ~ [^/]\.ph(p\d*|tml)$ {
+        try_files $uri =404;
+        
+        fastcgi_pass 127.0.0.1:9083;  # Порт, который вы прокинули в Docker
+        fastcgi_index index.php;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        fastcgi_param SCRIPT_NAME $fastcgi_script_name;
+        fastcgi_param PATH_INFO $fastcgi_path_info;
+        fastcgi_param QUERY_STRING $query_string;
+        fastcgi_param REQUEST_METHOD $request_method;
+        fastcgi_param CONTENT_TYPE $content_type;
+        fastcgi_param CONTENT_LENGTH $content_length;
+        fastcgi_param REQUEST_URI $request_uri;
+        fastcgi_param DOCUMENT_URI $document_uri;
+        fastcgi_param DOCUMENT_ROOT $document_root;
+        fastcgi_param SERVER_PROTOCOL $server_protocol;
+        fastcgi_param HTTPS $https if_not_empty;
+        fastcgi_param REMOTE_ADDR $remote_addr;
+        fastcgi_param REMOTE_PORT $remote_port;
+        fastcgi_param SERVER_ADDR $server_addr;
+        fastcgi_param SERVER_PORT $server_port;
+        fastcgi_param SERVER_NAME $server_name;
+        
+        fastcgi_read_timeout 300;
+        fastcgi_send_timeout 300;
+        fastcgi_connect_timeout 300;
+        
+        include fastcgi_params;
+    }
+    
+    # Основной location
+    location / {
+        try_files $uri $uri/ /index.php?$query_string;
+    }
+    
+    gzip on;
+    gzip_comp_level 5;
+    gzip_disable "msie6";
+    gzip_types text/plain text/css application/json application/x-javascript text/xml application/xml application/xml+rss text/javascript application/javascript image/svg+xml;
+    include /etc/nginx/users-resources/vitexopt/*.conf;
+    listen 78.24.219.227:80;
+}
+
+# SSL версия
+server {
+    server_name vitexopt.ru www.vitexopt.ru;
+    ssl_certificate "/var/www/httpd-cert/vitexopt/vitexopt.ru_le1.crtca";
+    ssl_certificate_key "/var/www/httpd-cert/vitexopt/vitexopt.ru_le1.key";
+    ssl_ciphers EECDH:+AES256:-3DES:RSA+AES:!NULL:!RC4;
+    ssl_prefer_server_ciphers on;
+    ssl_protocols TLSv1 TLSv1.1 TLSv1.2;
+    ssl_dhparam /etc/ssl/certs/dhparam4096.pem;
+    charset UTF-8;
+    index index.php index.html;
+    disable_symlinks if_not_owner from=$root_path;
+    include /etc/nginx/vhosts-includes/*.conf;
+    include /etc/nginx/vhosts-resources/vitexopt.ru/*.conf;
+    access_log /var/www/httpd-logs/vitexopt.ru.access.log;
+    error_log /var/www/httpd-logs/vitexopt.ru.error.log notice;
+    ssi on;
+    
+    set $root_path /var/www/vitexopt/data/www/vitexopt.ru;
+    root $root_path;
+    
+    location /public/ {
+        location ~ \.php$ {
+            deny all;
+        }
+    }
+    
+    location /storage/ {
+        location ~ \.php$ {
+            deny all;
+        }
+    }
+    
+    # Обработка статических файлов
+    location ~* ^.+\.(webp|jpg|jpeg|gif|png|svg|js|css|mp3|ogg|mpe?g|avi|zip|gz|bz2?|rar|swf)$ {
+        try_files $uri $uri/ =404;
+    }
+    
+    # Обработка PHP через FastCGI
+    location ~ [^/]\.ph(p\d*|tml)$ {
+        try_files $uri =404;
+        
+        fastcgi_pass 127.0.0.1:9083;  # Порт, который вы прокинули в Docker
+        fastcgi_index index.php;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        fastcgi_param SCRIPT_NAME $fastcgi_script_name;
+        fastcgi_param PATH_INFO $fastcgi_path_info;
+        fastcgi_param QUERY_STRING $query_string;
+        fastcgi_param REQUEST_METHOD $request_method;
+        fastcgi_param CONTENT_TYPE $content_type;
+        fastcgi_param CONTENT_LENGTH $content_length;
+        fastcgi_param REQUEST_URI $request_uri;
+        fastcgi_param DOCUMENT_URI $document_uri;
+        fastcgi_param DOCUMENT_ROOT $document_root;
+        fastcgi_param SERVER_PROTOCOL $server_protocol;
+        fastcgi_param HTTPS $https if_not_empty;
+        fastcgi_param REMOTE_ADDR $remote_addr;
+        fastcgi_param REMOTE_PORT $remote_port;
+        fastcgi_param SERVER_ADDR $server_addr;
+        fastcgi_param SERVER_PORT $server_port;
+        fastcgi_param SERVER_NAME $server_name;
+        
+        fastcgi_read_timeout 300;
+        fastcgi_send_timeout 300;
+        fastcgi_connect_timeout 300;
+        
+        include fastcgi_params;
+    }
+    
+    # Основной location
+    location / {
+        try_files $uri $uri/ /index.php?$query_string;
+    }
+    
+    gzip on;
+    gzip_comp_level 5;
+    gzip_disable "msie6";
+    gzip_types text/plain text/css application/json application/x-javascript text/xml application/xml application/xml+rss text/javascript application/javascript image/svg+xml;
+    include /etc/nginx/users-resources/vitexopt/*.conf;
+    listen 78.24.219.227:443 ssl http2;
+}
