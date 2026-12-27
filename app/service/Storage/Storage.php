@@ -9,9 +9,7 @@ use app\service\Fs\FS;
 class Storage
 {
     protected string $file;
-    protected string $relativePath;
     protected array|false $files;
-    protected array $dirs;
     protected string $diskRoot;
 
 
@@ -74,15 +72,21 @@ class Storage
 
         return file_put_contents($fullPath, "") !== false;
     }
-    public function delete(string $path): bool
-    {
-        $fullPath = $this->getFullPath($path);
+
+    public function delete(string $path): bool {
+        $fullPath = rtrim($this->diskRoot, '/') . '/' . ltrim($path, '/');
 
         if (file_exists($fullPath)) {
             return unlink($fullPath);
         }
 
         return false;
+    }
+
+    public function deleteMany(array $paths): void {
+        foreach ($paths as $path) {
+            $this->delete($path);
+        }
     }
 
     public function exists(string $path): bool
@@ -95,6 +99,7 @@ class Storage
         $cleanPath = ltrim($path, '/\\');
         return FS::platformSlashes($this->diskRoot.$cleanPath);
     }
+
     public function files(?string $directory = null, ?string $extension = null): array
     {
         $path = $directory ? $this->getFullPath($directory) : $this->diskRoot;

@@ -90,11 +90,8 @@ class SyncService
 
     public function deleteAllFiles(): void
     {
-        $dir = FS::ensureDir($this->storagePath, $this->unzippedPath);
-        $files = FS::files($dir);
-        foreach ($files as $file) {
-            unlink($file);
-        }
+        $files =Storage::disk('sync')->files('unzipped', 'xml');
+        Storage::disk('sync')->deleteMany($files);
     }
 
     public function logLines(): array
@@ -108,7 +105,6 @@ class SyncService
 
     public function loadFiles(): array
     {
-
         $loadFiles = Storage::disk('sync')->files('unzipped', 'xml');
         $files     = [];
         foreach ($loadFiles as $file) {

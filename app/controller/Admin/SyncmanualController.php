@@ -8,7 +8,6 @@ use app\formRequest\SyncManualDownloadFileRequest;
 use app\service\Archive\ArchiveService;
 use app\service\Fs\FS;
 use app\service\Storage\Storage;
-use app\service\Storage\SyncStorage;
 use app\service\Sync\Load\LoadService;
 use app\service\Sync\SyncService;
 use app\service\Zip\ZipService;
@@ -20,23 +19,14 @@ class SyncmanualController extends AdminscController
     public function __construct(
         private readonly SyncService $service,
         private readonly ZipService  $zipService,
+        private readonly bool        $doLoad = false,
     )
     {
         parent::__construct();
+
+
     }
 
-    #[NoReturn]
-    public function actionUploadextract(SyncManualDownloadArchiviRequest $req): void
-    {
-        $file = $req->safe()->only('file')['file'];
-        $name = $file->getClientOriginalName();
-        $path = env('SYNC_PATH');
-        $file->move(FS::platformSlashes(ROOT . $path), $name);
-
-        (new ArchiveService())->archiveFilePath(ROOT . $path . $name)
-            ->toPath(ROOT . $path . 'unzipped/')
-            ->extract();
-    }
 
     public function actionLoad(LoadService $service): void
     {
@@ -58,7 +48,9 @@ class SyncmanualController extends AdminscController
     public function actionLoadcategories(LoadService $service): void
     {
         try {
-            $service->loadCategories();
+            if ($this->doLoad) {
+                $service->loadCategories();
+            }
             response()->json(['popup' => 'категории успешно загружены',
                 'loaded' => 'category',
                 'bottom' => date('Y-m-d H:i:s') . ' - Категории загружены']);
@@ -70,7 +62,9 @@ class SyncmanualController extends AdminscController
     public function actionLoadproducts(LoadService $service): void
     {
         try {
-            $service->loadProducts();
+            if ($this->doLoad) {
+                $service->loadProducts();
+            }
             response()->json(['popup' => 'товары успешно загружены',
                 'loaded' => 'product',
                 'bottom' => date('Y-m-d H:i:s') . ' - Товары загружены']);
@@ -82,7 +76,9 @@ class SyncmanualController extends AdminscController
     public function actionLoadprices(LoadService $service): void
     {
         try {
-            $service->loadPrices();
+            if ($this->doLoad) {
+                $service->loadPrices();
+            }
             $message = date('Y-m-d H:i:s') . ' - Синхронизация прошла успешно';
             Storage::disk('logs')->put('sync/success.txt', $message);
 
@@ -124,14 +120,25 @@ class SyncmanualController extends AdminscController
         response()->json(['popup' => 'Логи очищены', 'logLines' => $logLines]);
     }
 
-    public function actionDeletefiles(SyncmanualActions $actions, SyncStorage $store): void
+    public function actionDeletefiles(SyncmanualActions $actions): void
     {
-        $this->service->deleteAllFiles($store);
-        $loadFiles = SyncStorage::getUnzippedFiles();
+        $this->service->deleteAllFiles();
+        $loadFiles = $this->service->loadFiles();
         response()->json($loadFiles);
     }
 
+    #[NoReturn]
+    public function actionUploadextract(SyncManualDownloadArchiviRequest $req): void
+    {
+        $file = $req->safe()->only('file')['file'];
+        $name = $file->getClientOriginalName();
+        $path = env('SYNC_PATH');
+        $file->move(FS::platformSlashes(ROOT . $path), $name);
 
+        (new ArchiveService())->archiveFilePath(ROOT . $path . $name)
+            ->toPath(ROOT . $path . 'unzipped/')
+            ->extract();
+    }
 }
 
 

@@ -29,7 +29,6 @@ function productionErrorHandler($errno, $errstr, $errfile, $errline)
     if (!headers_sent()) {
         header('HTTP/1.1 500 Internal Server Error');
         view('category.notFound');
-//        include ROOT.'/app/view/404/404.php';
     }
     // Don't execute PHP internal error handler
     return true;
@@ -61,8 +60,6 @@ function productionExceptionHandler($exception): void
     $eol = "";
 
     $trace = $exception->getTraceAsString();
-//    $trace = trace();
-
     error_log(
         "Production exception: " . $exception->getMessage() . $eol .
         " in file: " . $exception->getFile() . $eol .
@@ -75,7 +72,6 @@ function productionExceptionHandler($exception): void
     if (!headers_sent()) {
         header('HTTP/1.1 500 Internal Server Error');
         view('category.notFound');
-//        include 'views/errors/500.html';
     }
 }
 
@@ -105,7 +101,6 @@ function devShutdownHandler(): void
 {
     $error = $errstr . "<br> in " . $errfile . "<br> on line " . $errline;
     response()->consoleLog($error);
-//    view('exceptions.error', compact('error'));
 }
 
 #[NoReturn] function devExceptionHandler($exception): void
@@ -113,12 +108,9 @@ function devShutdownHandler(): void
     $url = $_SERVER['REQUEST_URI'] ?? 'REQUEST_URI is empty';
 
     $trace    = $exception->getTrace();
-    $traceStr = '';
     $arr = [];
     foreach ($trace as $value) {
         $arr['class: ' . ($value['class'] ?? 'no class name')] = ($value['function'] ?? 'no function name') ." on line " . ($value['line'] ?? 'no line number');
-//        $traceStr .= 'class: ' . ($value['class'] ?? 'no class name') . '<br>' .
-//            'function: ' . '<b>' . ($value['function'] ?? 'no function name') . '</b>' . " : " . ($value['line'] ?? 'no line number') . "<br><br>";
     }
 
     $lines = [
@@ -126,7 +118,6 @@ function devShutdownHandler(): void
         "file: " => $exception->getFile() . " : " . $exception->getLine(),
         "URL: " => $url,
         "TRACE:" => $arr,
-//        "TRACE:" => $traceStr,
     ];
     response()->consoleTable($lines);
 

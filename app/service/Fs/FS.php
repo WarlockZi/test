@@ -119,11 +119,10 @@ class FS
         $permissions = $options['permissions'] ?? 0755;
         $recursive   = $options['recursive'] ?? true;
 
-        $s   = DIRECTORY_SEPARATOR;
         $dir = ROOT;
 
         foreach ($args as $arg) {
-            $dir .= $s . $arg;
+            $dir .= DIRECTORY_SEPARATOR . $arg;
             if (!is_dir($dir)) {
                 try {
                     mkdir($dir, $permissions, $recursive);

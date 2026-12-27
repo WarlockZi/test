@@ -1,0 +1,11 @@
+php:
+  build: vvoronik/vitex_php8.3:latest # Или build, если собираете на сервере
+  ports:
+    - "9083:9000" # 9000 - стандартный порт PHP-FPM внутри
+  volumes:
+    - /var/www/vitexopt/data/www/vitexopt.ru:/var/www/html # Путь должен совпадать с $root_path в Nginx!
+  environment:
+    - DB_HOST=host.docker.internal # Чтобы PHP видел MySQL на хосте
+    - REDIS_HOST=host.docker.internal # Чтобы PHP видел Redis на хосте
+  extra_hosts:
+    - "host.docker.internal:host-gateway"

@@ -9,7 +9,6 @@ use app\service\AuthService\AuthService;
 use app\service\Fs\FS;
 use app\service\Logger\SyncLogger;
 use app\service\Router\IRequest;
-use app\service\Storage\SyncStorage;
 use app\service\Sync\Load\LoadCategories;
 use app\service\Sync\Load\LoadPrices;
 use app\service\Sync\Load\LoadProductsBatching;
@@ -52,7 +51,6 @@ class SyncController extends AdminscController
     {
         $file = $req->validated()['file'];
         $name = $file->getClientOriginalName();
-//        $path = SyncStorage::getSyncPath();
         $file->move(FS::platformSlashes(ROOT . $path), $name);
         $this->zipService
             ->path($path)
