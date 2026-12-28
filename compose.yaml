@@ -6,7 +6,7 @@ services:
       dockerfile: Dockerfile
     container_name: vitex_php
     ports:
-      - "9083:9000"
+      - "9084:9000"
     volumes:
       - /var/www/vitexopt/data/www/vitexopt.ru:/var/www/html
     environment:
