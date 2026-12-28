@@ -15,6 +15,6 @@
 @section('content')
     <main class="brand-page">
         <h1>{!!$brand??''!!}</h1>
+    {{phpinfo()}}
     </main>
-    {!!phpinfo()!!}
 @endsection
