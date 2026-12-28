@@ -1,6 +1,9 @@
 services:
   php:
-    image: vvoronik/vitex_php8.3:latest # <--- Замените build на image
+    image: vvoronik/vitex_php8.4:latest # <--- Замените build на image
+    build:
+      context: ./config
+      dockerfile: Dockerfile
     container_name: vitex_php
     ports:
       - "9083:9000"
