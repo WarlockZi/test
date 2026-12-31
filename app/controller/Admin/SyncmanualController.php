@@ -33,9 +33,9 @@ class SyncmanualController extends AdminscController
             $service->moveFilesLoaded();
             $service->logger->write('**************');
 
-            if ($this->doLoad) {
+
                 $service->loadCategories();
-            }
+
             response()->json(['pupup' => 'категории успешно загружены',
                 'loaded' => 'category',
                 'bottom' => date('Y-m-d H:i:s') . ' - Категории загружены']);
@@ -48,9 +48,9 @@ class SyncmanualController extends AdminscController
     public function actionLoadcategories(LoadService $service): void
     {
         try {
-            if ($this->doLoad) {
+
                 $service->loadCategories();
-            }
+
             response()->json(['popup' => 'категории успешно загружены',
                 'loaded' => 'category',
                 'bottom' => date('Y-m-d H:i:s') . ' - Категории загружены']);
@@ -62,9 +62,9 @@ class SyncmanualController extends AdminscController
     public function actionLoadproducts(LoadService $service): void
     {
         try {
-            if ($this->doLoad) {
+
                 $service->loadProducts();
-            }
+
             response()->json(['popup' => 'товары успешно загружены',
                 'loaded' => 'product',
                 'bottom' => date('Y-m-d H:i:s') . ' - Товары загружены']);
@@ -76,9 +76,9 @@ class SyncmanualController extends AdminscController
     public function actionLoadprices(LoadService $service): void
     {
         try {
-            if ($this->doLoad) {
+
                 $service->loadPrices();
-            }
+
             $message = date('Y-m-d H:i:s') . ' - Синхронизация прошла успешно';
             Storage::disk('logs')->put('sync/success.txt', $message);
 
