@@ -153,11 +153,12 @@ class Response
 
             "style-src-elem https://fonts.googleapis.com https://vitexopt.ru 'unsafe-inline'",
             "font-src fonts.gstatic.com",
-            "connect-src 'self' wss://localhost:5173 https://vitexopt.ru https://autofill.yandex.ru https://mc.yandex.ru",
+            "connect-src 'self' wss://localhost:5173 wss://mc.yandex.ru https://vitexopt.ru https://autofill.yandex.ru https://mc.yandex.ru",
             "script-src-attr 'unsafe-inline'",
 
             "img-src 'self' data: https://avatars.yandex.net https://mc.yandex.ru",
             "frame-ancestors 'none'",
+            "frame-src https://mc.yandex.ru",
             "form-action 'self'",
             "base-uri 'self'",
             "object-src 'none'"
