@@ -148,15 +148,15 @@ class Response
 
         $csp = [
             "default-src 'self' https://autofill.yandex.ru",
-            "script-src 'self' 'unsafe-inline' https://vi-prod:5173  https://yastatic.net",
+            "script-src 'self' 'unsafe-inline' https://vi-prod:5173  https://yastatic.net https://mc.yandex.ru",
             "style-src 'self' 'unsafe-inline' https://vi-prod:5173",
 
             "style-src-elem https://fonts.googleapis.com https://vitexopt.ru 'unsafe-inline'",
             "font-src fonts.gstatic.com",
-            "connect-src 'self' wss://localhost:5173 https://vitexopt.ru https://autofill.yandex.ru",
+            "connect-src 'self' wss://localhost:5173 https://vitexopt.ru https://autofill.yandex.ru https://mc.yandex.ru",
             "script-src-attr 'unsafe-inline'",
 
-            "img-src 'self' data: https://avatars.yandex.net",
+            "img-src 'self' data: https://avatars.yandex.net https://mc.yandex.ru",
             "frame-ancestors 'none'",
             "form-action 'self'",
             "base-uri 'self'",
