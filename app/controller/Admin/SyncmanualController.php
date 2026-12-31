@@ -23,8 +23,6 @@ class SyncmanualController extends AdminscController
     )
     {
         parent::__construct();
-
-
     }
 
 
@@ -35,7 +33,9 @@ class SyncmanualController extends AdminscController
             $service->moveFilesLoaded();
             $service->logger->write('**************');
 
-            $service->loadCategories();
+            if ($this->doLoad) {
+                $service->loadCategories();
+            }
             response()->json(['pupup' => 'категории успешно загружены',
                 'loaded' => 'category',
                 'bottom' => date('Y-m-d H:i:s') . ' - Категории загружены']);

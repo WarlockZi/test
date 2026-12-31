@@ -13,7 +13,6 @@ class CategoryController extends AppController
 {
     public function __construct(
         protected CategoryRepository     $repo,
-//        private readonly CategoryAction  $actions,
         private readonly CategoryService $service,
     )
     {
