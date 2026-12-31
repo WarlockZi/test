@@ -41,16 +41,12 @@ if (!function_exists('view')) {
     #[NoReturn]
     function view(string $view = null, array $data = [], int $status = 200, array $headers = []): void
     {
-        $start = microtime(true);
-
         $blade    = APP->get(View::class);
         $content  = $blade->render($view, $data);
         $response = new Response($content, $status, $headers);
+        $response::view($view,$data, $status, $headers);
 
-        $time = microtime(true) - $start;
-//        error_log("Blade rendering time: " . round($time * 1000, 2) . " ms");
-
-        $response->send();
+//        $response->send();
     }
 }
 if (!function_exists('app')) {

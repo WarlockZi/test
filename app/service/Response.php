@@ -156,7 +156,7 @@ class Response
             "connect-src 'self' wss://localhost:5173 https://vitexopt.ru",
             "script-src-attr 'unsafe-inline'",
 
-            "img-src 'self' data:",
+            "img-src 'self' data: https://avatars.yandex.net",
             "frame-ancestors 'none'",
             "form-action 'self'",
             "base-uri 'self'",
@@ -169,21 +169,20 @@ class Response
     }
 
     #[NoReturn]
-    public static function view(string $file, array $data = [], int $status = 200): string
+    public static function view(string $file, array $data = [], int $status = 200, array $headers=[]): string
     {
         http_response_code($status);
 
-        $nonce = self::setCSPHeaders();
-//        header("Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' localhost:5173; style-src 'self' 'nonce-'$nonce; img-src 'self' data:");
+        self::setCSPHeaders();
         header("X-Content-Type-Options: nosniff");
         header("Strict-Transport-Security: max-age=31536000; includeSubDomains; preload");
         header("X-XSS-Protection: 1; mode=block");
         header("Referrer-Policy: strict-origin-when-cross-origin");
 
-        header("Cross-Origin-Embedder-Policy: require-corp");
+        header("Cross-Origin-Embedder-Policy: credentialless");
         header("Cross-Origin-Opener-Policy: same-origin");
         header("Cross-Origin-Resource-Policy: same-origin");
-        $view = APP->get(View::class);
+        $view = app(View::class);
         exit($view->render($file, $data));
     }
 
