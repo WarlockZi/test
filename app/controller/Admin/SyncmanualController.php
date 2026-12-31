@@ -19,7 +19,7 @@ class SyncmanualController extends AdminscController
     public function __construct(
         private readonly SyncService $service,
         private readonly ZipService  $zipService,
-        private readonly bool        $doLoad = false,
+        private readonly bool        $doLoad = true,
     )
     {
         parent::__construct();
